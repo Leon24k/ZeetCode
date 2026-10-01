@@ -1,0 +1,145 @@
+---
+import { Code } from 'astro:components';
+import { render } from 'astro:content';
+import { marked } from 'marked';
+import Base from '../../../../layouts/Base.astro';
+import { difficultyLabel, getCurriculum, type LevelInfo, type ProblemInfo, type TopicInfo } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const curriculum = await getCurriculum();
+  return curriculum.flatMap((level) =>
+    level.topics.flatMap((topic) =>
+      topic.problems.map((problem, index) => ({
+        params: { level: level.id, topic: topic.slug, problem: problem.slug },
+        props: { level, topic, problem, prev: topic.problems[index - 1], next: topic.problems[index + 1] },
+      })),
+    ),
+  );
+}
+
+interface Props {
+  level: LevelInfo;
+  topic: TopicInfo;
+  problem: ProblemInfo;
+  prev?: ProblemInfo;
+  next?: ProblemInfo;
+}
+
+const { level, topic, problem, prev, next } = Astro.props as Props;
+const d = problem.entry.data;
+const { Content } = await render(problem.entry);
+const hints = d.hints.map((h) => marked.parse(h, { async: false }) as string);
+const explanation = marked.parse(d.explanation, { async: false }) as string;
+const index = topic.problems.indexOf(problem);
+
+// Data buat client script. Escape "<" supaya isi string nggak bisa nutup tag <script>.
+const clientData = JSON.stringify({
+  key: problem.key,
+  starter: d.starter,
+  spec: { function: d.function, compare: d.compare, tests: d.tests },
+}).replace(/</g, '\\u003c');
+---
+
+<Base title={d.title} description={`Latihan Python: ${d.title} (topik ${topic.title}).`} wide>
+  <div class="problem-layout">
+    <section class="problem-statement" aria-labelledby="problem-title">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/belajar/">Dashboard</a></li>
+          <li>Level {level.number}</li>
+          <li><a href={topic.url}>{topic.title}</a></li>
+          <li>Soal {index + 1} dari {topic.problems.length}</li>
+        </ol>
+      </nav>
+      <h1 id="problem-title">{d.title}</h1>
+      <div class="problem-meta">
+        <span class={`badge badge-${d.difficulty}`}>{difficultyLabel[d.difficulty]}</span>
+        <span class="badge">{d.tests.length} test</span>
+        <span class="badge badge-solved" data-solved-badge hidden>✓ Udah lulus</span>
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <div class="helpers">
+        <details class="pattern-reveal">
+          <summary>🤔 Pola apa ini? (tebak dulu, baru klik)</summary>
+          <div class="problem-tags">
+            {d.patterns.map((p) => <span class="badge badge-solved">{p}</span>)}
+          </div>
+        </details>
+
+        <h2>Mentok? Buka pelan-pelan</h2>
+        {
+          hints.map((html, i) => (
+            <>
+              <button
+                class="btn btn-ghost btn-sm"
+                type="button"
+                id={`hint-btn-${i}`}
+                data-reveal={`hint-${i}`}
+                data-next-button={i + 1 < hints.length ? `hint-btn-${i + 1}` : 'solution-btn'}
+                hidden={i > 0}
+                style="justify-self: start"
+              >
+                💡 Buka hint {i + 1}
+              </button>
+              <div class="reveal-box" id={`hint-${i}`} tabindex="-1" hidden>
+                <h3>Hint {i + 1}</h3>
+                <div class="prose" set:html={html} />
+              </div>
+            </>
+          ))
+        }
+        <button
+          class="btn btn-ghost btn-sm"
+          type="button"
+          id="solution-btn"
+          data-reveal="solution"
+          hidden
+          style="justify-self: start"
+        >
+          🔓 Lihat solusi lengkap
+        </button>
+        <div class="reveal-box solution" id="solution" tabindex="-1" hidden>
+          <h3>Solusi</h3>
+          <Code code={d.solution.trimEnd()} lang="python" themes={{ light: 'github-light', dark: 'github-dark' }} />
+          <div class="prose" set:html={explanation} />
+        </div>
+      </div>
+
+      <nav class="problem-nav" aria-label="Navigasi soal">
+        {prev ? <a class="btn btn-ghost btn-sm" href={prev.url}>← {prev.entry.data.title}</a> : <a class="btn btn-ghost btn-sm" href={topic.url}>← Materi {topic.title}</a>}
+        {next ? <a class="btn btn-ghost btn-sm" href={next.url} data-next-link>{next.entry.data.title} →</a> : <a class="btn btn-ghost btn-sm" href={topic.url} data-next-link>Balik ke topik →</a>}
+      </nav>
+    </section>
+
+    <section class="workspace" aria-label="Tempat ngoding">
+      <div class="card editor-card">
+        <div class="editor-toolbar">
+          <span class="editor-file">solusi.py</span>
+          <button class="btn btn-ghost btn-sm" type="button" data-reset-code>↺ Reset kode</button>
+        </div>
+        <div id="editor"></div>
+        <div class="run-bar">
+          <button class="btn btn-primary" type="button" data-run>▶ Jalankan</button>
+          <span class="run-hint">Ctrl/⌘ + Enter · Esc lalu Tab buat keluar editor</span>
+          <span class="runner-status" data-runner-status data-status="idle" role="status">Python belum dimuat</span>
+        </div>
+      </div>
+      <div class="card results" data-results tabindex="-1" aria-live="polite">
+        <p class="results-empty">
+          Tulis kodemu, lalu klik <strong>Jalankan</strong>. Hasil tiap test bakal muncul di sini. Kode kamu otomatis
+          tersimpan di browser.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="problem-data" set:html={clientData} />
+</Base>
+
+<script>
+  import '../../../../scripts/problem-page';
+</script>

@@ -1,0 +1,45 @@
+---
+/**
+ * Screenshot asli app, versi light & dark. Yang tampil ikut tema aktif (CSS .shot-light/.shot-dark).
+ * Gambar yang display:none + loading=lazy nggak di-download browser, jadi cuma satu versi yang kepakai.
+ */
+interface Props {
+  name: 'materi' | 'error' | 'hint' | 'lulus' | 'dashboard';
+  alt: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const SIZES = {
+  materi: [760, 501],
+  error: [585, 900],
+  hint: [563, 544],
+  lulus: [585, 670],
+  dashboard: [1088, 650],
+} as const;
+
+const { name, alt, eager = false, class: className } = Astro.props;
+const [width, height] = SIZES[name];
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<span class:list={['shot', className]}>
+  <img
+    class="shot-light"
+    src={`/screenshots/${name}-light.jpg`}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+  />
+  <img
+    class="shot-dark"
+    src={`/screenshots/${name}-dark.jpg`}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+  />
+</span>

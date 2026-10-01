@@ -1,0 +1,54 @@
+[
+  {
+    "id": "level-1",
+    "number": 1,
+    "title": "Dasar Python",
+    "tagline": "Kenalan sama alat-alatnya dulu. Santai, pelan-pelan aja.",
+    "topics": [
+      { "slug": "variabel-tipe-data", "title": "Variabel & Tipe Data" },
+      { "slug": "kondisi", "title": "Kondisi (if/else)" },
+      { "slug": "loop", "title": "Loop (for & while)" },
+      { "slug": "fungsi", "title": "Fungsi" },
+      { "slug": "list", "title": "List" },
+      { "slug": "dict", "title": "Dict" },
+      { "slug": "set", "title": "Set" },
+      { "slug": "string", "title": "String" }
+    ]
+  },
+  {
+    "id": "level-2",
+    "number": 2,
+    "title": "Konsep Inti",
+    "tagline": "Cara mikir programmer: mecah masalah, ngukur kecepatan, baca error.",
+    "topics": [
+      { "slug": "memecah-masalah", "title": "Cara Memecah Masalah" },
+      { "slug": "big-o-dasar", "title": "Big-O Dasar" },
+      { "slug": "baca-error", "title": "Baca Error Tanpa Panik" },
+      { "slug": "debugging", "title": "Debugging" }
+    ]
+  },
+  {
+    "id": "level-3",
+    "number": 3,
+    "title": "Struktur Data Dasar",
+    "tagline": "Wadah-wadah data dan kapan pakai yang mana.",
+    "topics": [
+      { "slug": "array-list", "title": "Array / List (lebih dalam)" },
+      { "slug": "hash-map", "title": "Hash Map" },
+      { "slug": "stack", "title": "Stack" },
+      { "slug": "queue", "title": "Queue" }
+    ]
+  },
+  {
+    "id": "level-4",
+    "number": 4,
+    "title": "Pola Soal Interview",
+    "tagline": "Jembatan ke soal-soal ala interview: kenali polanya, bukan hafalin jawabannya.",
+    "topics": [
+      { "slug": "hashing", "title": "Hashing" },
+      { "slug": "two-pointers", "title": "Two Pointers" },
+      { "slug": "sliding-window", "title": "Sliding Window" },
+      { "slug": "binary-search", "title": "Binary Search" }
+    ]
+  }
+]

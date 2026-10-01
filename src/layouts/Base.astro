@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Lebar konten penuh (halaman soal) */
+  wide?: boolean;
+  /** Halaman di dalam dashboard belajar (header versi app) */
+  app?: boolean;
+  /** Landing page: main tanpa container, tiap section ngatur lebarnya sendiri */
+  landing?: boolean;
+}
+
+const {
+  title,
+  description = 'Latihan ngoding Python dari nol dalam Bahasa Indonesia. Materi santai, soal bertahap, langsung jalan di browser.',
+  wide = false,
+  app = !Astro.props.landing,
+  landing = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · ZeetCode` : 'ZeetCode · Latihan ngoding dari nol';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <!-- Set tema sebelum render biar nggak "kedip" -->
+    <script is:inline>
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem('zeetcode:theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Langsung ke konten</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/" aria-label="ZeetCode, ke beranda">
+          <span class="logo-mark" aria-hidden="true">{'{z}'}</span>
+          <span>Zeet<span class="logo-accent">Code</span></span>
+        </a>
+        <nav class="header-nav" aria-label="Navigasi utama">
+          {
+            app ? (
+              <a href="/belajar/">Dashboard</a>
+            ) : (
+              <>
+                <a href="#cara-kerja">Cara kerja</a>
+                <a href="#kurikulum">Kurikulum</a>
+                <a href="#faq">FAQ</a>
+                <a class="btn btn-primary btn-sm header-cta" href="/belajar/">Mulai belajar</a>
+              </>
+            )
+          }
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema terang/gelap">
+            <span class="icon-sun" aria-hidden="true">☀️</span>
+            <span class="icon-moon" aria-hidden="true">🌙</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class:list={landing ? ['landing'] : ['container', { wide }]}>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>ZeetCode · Belajar pelan-pelan juga tetap belajar.</p>
+        <p class="muted small">Progress kamu disimpan di browser ini aja (belum ada login).</p>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      toggle?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('zeetcode:theme', next);
+        } catch {
+          /* noop */
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { difficultyLabel, getCurriculum, type LevelInfo, type TopicInfo } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const curriculum = await getCurriculum();
+  return curriculum.flatMap((level) =>
+    level.topics
+      .filter((topic) => topic.entry)
+      .map((topic) => ({ params: { level: level.id, topic: topic.slug }, props: { level, topic } })),
+  );
+}
+
+const { level, topic } = Astro.props as { level: LevelInfo; topic: TopicInfo };
+const entry = topic.entry!;
+const { Content } = await render(entry);
+---
+
+<Base title={`${topic.title} (Level ${level.number})`} description={entry.data.summary}>
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li><a href="/belajar/">Dashboard</a></li>
+      <li>Level {level.number}: {level.title}</li>
+    </ol>
+  </nav>
+
+  <header class="page-head">
+    <h1>{topic.title}</h1>
+    <p class="lead">{entry.data.summary}</p>
+    <span class="badge analogy">🧠 Permisalan: {entry.data.analogy}</span>
+  </header>
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  <section class="practice" aria-labelledby="latihan">
+    <div class="level-head" style="max-width: 760px">
+      <h2 class="section-title" id="latihan">Latihan</h2>
+      <div class="progress" data-progress-keys={topic.problems.map((p) => p.key).join(',')} style="min-width: 180px">
+        <div class="progress-track"><div class="progress-bar" data-progress-bar></div></div>
+        <span data-progress-text>0/{topic.problems.length}</span>
+      </div>
+    </div>
+    {
+      topic.problems.length === 0 ? (
+        <p class="muted">Soalnya lagi disiapin. Sabar ya 🙏</p>
+      ) : (
+        <ol class="problem-list">
+          {topic.problems.map((p, i) => (
+            <li class="problem-item" data-problem-key={p.key}>
+              <a class="card" href={p.url}>
+                <span class="problem-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span class="problem-title">{p.entry.data.title}</span>
+                <span class="problem-tags">
+                  <span class={`badge badge-${p.entry.data.difficulty}`}>{difficultyLabel[p.entry.data.difficulty]}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </section>
+</Base>
+
+<script>
+  import { applyProgressUI } from '../../../../scripts/progress';
+  applyProgressUI();
+</script>

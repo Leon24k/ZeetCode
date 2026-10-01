@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCurriculum } from '../../lib/content';
+
+const curriculum = await getCurriculum();
+const allProblems = curriculum.flatMap((l) => l.topics.flatMap((t) => t.problems));
+const allKeys = allProblems.map((p) => p.key);
+// Urutan soal buat tombol "Lanjut belajar": soal pertama yang belum lulus.
+const queue = allProblems.map((p) => ({ key: p.key, url: p.url, title: p.entry.data.title }));
+const queueJson = JSON.stringify(queue).replace(/</g, '\\u003c');
+---
+
+<Base title="Dashboard belajar" app>
+  <section class="dash-head">
+    <div>
+      <p class="hero-kicker">Dashboard belajar</p>
+      <h1>Halo! Mau belajar apa hari ini?</h1>
+      <p class="muted">Urut dari atas. Kalau udah lancar dasar Python, boleh loncat ke level berikutnya.</p>
+    </div>
+    <div class="card dash-continue">
+      <div class="progress" data-progress-keys={allKeys.join(',')}>
+        <span>Total progress</span>
+        <div class="progress-track"><div class="progress-bar" data-progress-bar></div></div>
+        <span data-progress-text>0/{allKeys.length}</span>
+      </div>
+      <p class="small muted" data-continue-label>Mulai dari soal pertama</p>
+      {queue[0] && <a class="btn btn-primary" href={queue[0].url} data-continue-link>Lanjut belajar →</a>}
+    </div>
+  </section>
+
+  <section id="kurikulum" aria-labelledby="kurikulum-title">
+    <h2 class="section-title" id="kurikulum-title">Kurikulum</h2>
+
+    <div class="levels">
+      {
+        curriculum.map((level) => {
+          const keys = level.topics.flatMap((t) => t.problems.map((p) => p.key));
+          return (
+            <article class="card level" aria-labelledby={`${level.id}-title`}>
+              <div class="level-head">
+                <h3 id={`${level.id}-title`}>
+                  <span class="level-number">Level {level.number}</span>
+                  {level.title}
+                </h3>
+                {keys.length > 0 && (
+                  <div class="progress" data-progress-keys={keys.join(',')} style="min-width: 160px">
+                    <div class="progress-track">
+                      <div class="progress-bar" data-progress-bar />
+                    </div>
+                    <span data-progress-text>0/{keys.length}</span>
+                  </div>
+                )}
+              </div>
+              <p class="level-tagline">{level.tagline}</p>
+              <ul class="topic-grid">
+                {level.topics.map((topic) =>
+                  topic.entry ? (
+                    <li>
+                      <a
+                        class="topic-tile"
+                        href={topic.url}
+                        data-progress-keys={topic.problems.map((p) => p.key).join(',')}
+                      >
+                        <span class="topic-tile-title">{topic.title}</span>
+                        <span class="small muted">{topic.entry.data.analogy}</span>
+                        <span class="progress">
+                          <span class="progress-track">
+                            <span class="progress-bar" data-progress-bar style="display:block" />
+                          </span>
+                          <span data-progress-text>0/{topic.problems.length}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ) : (
+                    <li>
+                      <div class="topic-tile soon">
+                        <span class="topic-tile-title">{topic.title}</span>
+                        <span class="small">Segera hadir</span>
+                      </div>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <p class="small muted" style="margin-top: 32px">
+    Mau mulai dari awal lagi?
+    <button class="btn btn-ghost btn-sm" type="button" data-reset-progress>Reset progress</button>
+  </p>
+
+  <script type="application/json" id="queue-data" set:html={queueJson} />
+</Base>
+
+<script>
+  import { applyProgressUI, isSolved, resetProgress } from '../../scripts/progress';
+
+  const queue: { key: string; url: string; title: string }[] = JSON.parse(
+    document.getElementById('queue-data')!.textContent!,
+  );
+
+  function updateContinue() {
+    const link = document.querySelector<HTMLAnchorElement>('[data-continue-link]');
+    const label = document.querySelector('[data-continue-label]');
+    if (!link || !label) return;
+    const next = queue.find((q) => !isSolved(q.key));
+    const startedAny = queue.some((q) => isSolved(q.key));
+    if (!next) {
+      label.textContent = 'Semua soal yang ada udah beres. Keren! Materi baru segera nyusul.';
+      link.textContent = 'Ulangi soal pertama';
+      link.href = queue[0].url;
+    } else {
+      label.textContent = startedAny ? `Berikutnya: ${next.title}` : 'Mulai dari soal pertama';
+      link.textContent = startedAny ? 'Lanjut belajar →' : 'Mulai belajar →';
+      link.href = next.url;
+    }
+  }
+
+  applyProgressUI();
+  updateContinue();
+  document.querySelector('[data-reset-progress]')?.addEventListener('click', () => {
+    if (!confirm('Hapus semua progress dan kode yang tersimpan di browser ini?')) return;
+    resetProgress();
+    applyProgressUI();
+    updateContinue();
+  });
+</script>
