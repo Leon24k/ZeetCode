@@ -1,7 +1,326 @@
 ---
+import Shot from '../components/Shot.astro';
 import Base from '../layouts/Base.astro';
+import { getCurriculum } from '../lib/content';
+import '../styles/landing.css';
+
+const curriculum = await getCurriculum();
+const totalTopics = curriculum.reduce((n, l) => n + l.topics.length, 0);
+
+const analogies = [
+  { emoji: '🧾', thing: 'Daftar harga di warung', concept: 'dict', code: 'harga["es teh"]  # 3000', note: 'Cari pakai nama, langsung ketemu harganya.' },
+  { emoji: '🍽️', thing: 'Tumpukan piring', concept: 'stack', code: 'piring.append(p)\npiring.pop()  # yang terakhir', note: 'Yang terakhir ditaruh, yang pertama diambil.' },
+  { emoji: '🛵', thing: 'Antre order ojol', concept: 'queue', code: 'antre.append(o)\nantre.popleft()  # yang duluan', note: 'Yang duluan pesan, duluan dilayani.' },
+  { emoji: '📋', thing: 'Daftar hadir kelas', concept: 'set', code: 'hadir.add("Budi")\n"Budi" in hadir  # True', note: 'Nama yang sama nggak dicatat dua kali.' },
+  { emoji: '👟', thing: 'Rak sepatu bernomor', concept: 'list', code: 'rak[0]   # paling kiri\nrak[-1]  # paling kanan', note: 'Tiap slot punya nomor urut, mulai dari 0.' },
+  { emoji: '📖', thing: 'Nyari kata di kamus', concept: 'binary search', code: 'tengah = (kiri + kanan) // 2', note: 'Buka tengah, buang separuh, ulangi.' },
+];
+
+const steps = [
+  { shot: 'materi', title: 'Baca materinya, versi bahasa tongkrongan', text: 'Tiap konsep dibuka pakai permisalan sehari-hari dulu, baru masuk kode. Dict? Itu daftar harga di warung Bu Tini.', alt: 'Halaman materi Dict dengan permisalan daftar harga warung' },
+  { shot: 'error', title: 'Ngoding langsung di browser', text: 'Tulis kode, klik Jalankan, tiap test langsung kelihatan lulus atau gagal. Kalau error, penjelasannya pakai bahasa manusia, lengkap sama barisnya.', alt: 'Editor kode dengan hasil test dan pesan KeyError yang dijelasin santai' },
+  { shot: 'hint', title: 'Mentok? Buka hint pelan-pelan', text: 'Hint dibuka satu per satu. Solusi lengkap paling akhir, jadi kamu tetap mikir sendiri dulu. Ada juga tebak pola soalnya.', alt: 'Hint 1 dan Hint 2 terbuka, tombol hint 3 masih tertutup' },
+  { shot: 'lulus', title: 'Lulus, centang, lanjut', text: 'Semua test hijau, progress kecatat otomatis, terus lanjut ke soal berikutnya. Tanpa daftar, tanpa login.', alt: 'Semua test lulus dengan tombol lanjut soal berikutnya' },
+] as const;
+
+const faqs = [
+  { q: 'Beneran gratis?', a: 'Iya. Nggak ada paket berbayar, nggak perlu kartu kredit, nggak perlu daftar.' },
+  { q: 'Aku belum pernah ngoding sama sekali. Bisa?', a: 'Justru buat kamu. Level 1 mulai dari variabel dan tipe data, dan tiap konsep dijelasin pakai contoh sehari-hari dulu.' },
+  { q: 'Perlu install Python?', a: 'Nggak. Python-nya jalan langsung di browser kamu. Pertama kali buka soal butuh beberapa detik buat download, habis itu cepet.' },
+  { q: 'Bisa dari HP?', a: 'Bisa buat baca materi dan nyoba soal. Tapi buat ngoding lama, laptop tetap lebih nyaman.' },
+  { q: 'Progress-ku disimpan di mana?', a: 'Di browser kamu sendiri. Belum ada login, jadi kalau ganti browser atau hapus data situs, progress-nya ikut hilang.' },
+  { q: 'Cocok buat persiapan interview kerja?', a: 'Itu tujuan akhirnya. Level 4 isinya pola-pola soal interview kayak hashing, two pointers, dan sliding window. Bedanya, kamu naiknya pelan-pelan dulu.' },
+];
 ---
 
-<Base landing>
-  <p><a href="/belajar/">Dashboard</a></p>
+<Base landing description="Latihan ngoding Python dari nol dalam Bahasa Indonesia. Materi pakai permisalan sehari-hari, soal bertahap, langsung jalan di browser.">
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
+  <div class="scroll-progress" aria-hidden="true" data-scroll-progress></div>
+
+  <!-- HERO -->
+  <section class="lp-hero">
+    <div class="lp-wrap lp-hero-grid">
+      <div class="lp-hero-copy">
+        <p class="hero-kicker" data-reveal>🐍 Python · Bahasa Indonesia · Gratis</p>
+        <h1 data-reveal style="--d: 1">
+          Latihan ngoding <span class="hl">dari nol</span>,<br />sampai siap interview.
+        </h1>
+        <p class="lp-lead" data-reveal style="--d: 2">
+          Mulai dari variabel sampai pola algoritma. Tiap konsep dijelasin pakai contoh sehari-hari dulu, baru masuk ke kode.
+          Kodenya langsung jalan di browser, nggak perlu install apa-apa.
+        </p>
+        <div class="lp-cta-row" data-reveal style="--d: 3">
+          <a class="btn btn-primary btn-lg btn-arrow" href="/belajar/">Mulai belajar gratis <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#cara-kerja">Lihat cara kerjanya</a>
+        </div>
+        <ul class="lp-checks" data-reveal style="--d: 4">
+          <li>Tanpa daftar</li>
+          <li>Tanpa install</li>
+          <li>Bisa dibuka di HP</li>
+        </ul>
+      </div>
+
+      <figure class="demo" data-demo data-reveal style="--d: 2">
+        <div class="demo-chrome" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="demo-file">rekap_pesanan.py</span>
+        </div>
+        <pre class="demo-code" aria-hidden="true"><code data-demo-code></code></pre>
+        <div class="demo-bar" aria-hidden="true">
+          <span class="demo-btn" data-demo-btn>▶ Jalankan</span>
+          <span class="demo-status" data-demo-status>Python siap</span>
+        </div>
+        <div class="demo-out" aria-hidden="true" data-demo-out></div>
+        <figcaption class="sr-only">
+          Animasi contoh: kode rekap pesanan warteg dijalankan, muncul KeyError yang dijelasin santai, lalu kodenya dibenerin
+          dan semua test lulus.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MARQUEE ANALOGI -->
+  <div class="marquee" aria-label="Contoh permisalan">
+    <div class="marquee-track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="marquee-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {analogies.map((a) => (
+              <li>
+                <span>{a.emoji}</span> <strong>{a.concept}</strong> = {a.thing.toLowerCase()}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- KENAPA -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <div class="lp-heading" data-reveal>
+        <p class="eyebrow">Kenapa ZeetCode</p>
+        <h2>Stuck di soal pertama itu bukan karena kamu bodoh.</h2>
+        <p>Kebanyakan latihan algoritma langsung loncat ke soal susah, pakai bahasa Inggris, dan nganggep kamu udah lancar dasar. Di sini tangganya dibikin landai.</p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain card" data-spotlight data-reveal style="--d: 1">
+          <p class="pain-before">😵 "Hash map itu apaan sih?"</p>
+          <h3>Pakai permisalan lokal</h3>
+          <p>Hash map = daftar harga warung. Stack = tumpukan piring. Queue = antre di warteg. Konsepnya nempel duluan, kodenya nyusul.</p>
+        </article>
+        <article class="pain card" data-spotlight data-reveal style="--d: 2">
+          <p class="pain-before">😩 "Langsung disuruh ngerjain soal interview"</p>
+          <h3>Naiknya landai, 4 level</h3>
+          <p>Dasar Python → cara mikir programmer → struktur data → pola soal interview. Nggak ada lompatan yang bikin minder.</p>
+        </article>
+        <article class="pain card" data-spotlight data-reveal style="--d: 3">
+          <p class="pain-before">🫠 "Liat solusi, ngerti, besoknya lupa"</p>
+          <h3>Hint dulu, solusi belakangan</h3>
+          <p>Hint dibuka bertahap biar kamu tetap mikir sendiri. Tiap soal juga ada tag polanya, biar kebiasaan ngenalin pola.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA (scrollytelling) -->
+  <section class="lp-section story" id="cara-kerja" data-story>
+    <div class="lp-wrap">
+      <div class="lp-heading" data-reveal>
+        <p class="eyebrow">Cara kerja</p>
+        <h2>Dari bingung sampai centang hijau, dalam satu halaman.</h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-media" aria-hidden="true">
+          <div class="story-frame">
+            {steps.map((s, i) => (
+              <div class="story-shot" data-story-shot={i} data-active={i === 0 ? '' : undefined}>
+                <Shot name={s.shot} alt="" />
+              </div>
+            ))}
+          </div>
+          <div class="story-dots">
+            {steps.map((_, i) => <span data-story-dot={i} data-active={i === 0 ? '' : undefined} />)}
+          </div>
+        </div>
+        <ol class="story-steps">
+          {steps.map((s, i) => (
+            <li class="story-step" data-story-step={i} data-active={i === 0 ? '' : undefined}>
+              <span class="story-num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <div class="story-inline">
+                <Shot name={s.shot} alt={s.alt} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALOGI (hover flip) -->
+  <section class="lp-section lp-tint">
+    <div class="lp-wrap">
+      <div class="lp-heading" data-reveal>
+        <p class="eyebrow">Permisalan dulu, kode belakangan</p>
+        <h2>Kamu udah ngerti konsepnya. Cuma belum tahu namanya.</h2>
+        <p>Arahkan kursor (atau tap) ke kartunya.</p>
+      </div>
+      <ul class="flip-grid">
+        {
+          analogies.map((a, i) => (
+            <li data-reveal style={`--d: ${i % 3}`}>
+              <button class="flip" type="button" aria-label={`${a.thing}: dalam Python namanya ${a.concept}`} data-flip>
+                <span class="flip-inner">
+                  <span class="flip-face flip-front">
+                    <span class="flip-emoji" aria-hidden="true">{a.emoji}</span>
+                    <span class="flip-thing">{a.thing}</span>
+                    <span class="flip-hint" aria-hidden="true">Ini apa di Python? ↻</span>
+                  </span>
+                  <span class="flip-face flip-back" aria-hidden="true">
+                    <span class="flip-concept">{a.concept}</span>
+                    <code>{a.code}</code>
+                    <span class="flip-note">{a.note}</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ERROR BEFORE/AFTER -->
+  <section class="lp-section">
+    <div class="lp-wrap compare-grid">
+      <div class="lp-heading left" data-reveal>
+        <p class="eyebrow">Error ramah pemula</p>
+        <h2>Error itu temen, asal ngomongnya pakai bahasa manusia.</h2>
+        <p>Geser pembatasnya. Kiri: pesan error Python apa adanya. Kanan: versi yang kamu lihat di ZeetCode, lengkap sama saran dan baris yang salah.</p>
+      </div>
+      <div class="compare" data-compare data-reveal style="--d: 1">
+        <div class="compare-pane compare-raw" aria-label="Pesan error Python asli">
+          <pre>Traceback (most recent call last):
+  File "main.py", line 7, in &lt;module&gt;
+    print(rekap_pesanan(pesanan))
+  File "main.py", line 4, in rekap_pesanan
+    jumlah[item] += 1
+    ~~~~~~^^^^^^
+KeyError: 'es teh'</pre>
+        </div>
+        <div class="compare-pane compare-nice" aria-label="Pesan error versi ZeetCode">
+          <div class="error-box">
+            <p class="error-title">Error waktu test ini jalan</p>
+            <p class="error-message"><strong>KeyError</strong>: 'es teh'</p>
+            <p class="error-friendly">💡 Key yang kamu cari nggak ada di dict. Cek dulu pakai 'in', atau pakai .get(key, default).</p>
+            <pre class="error-trace">Baris 4, di fungsi rekap_pesanan: jumlah[item] += 1</pre>
+            <span class="btn btn-ghost btn-sm">Lompat ke baris 4</span>
+          </div>
+        </div>
+        <span class="compare-handle" aria-hidden="true"><span>⟷</span></span>
+        <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Geser buat bandingin pesan error" data-compare-range />
+      </div>
+    </div>
+  </section>
+
+  <!-- KURIKULUM ROADMAP -->
+  <section class="lp-section lp-tint" id="kurikulum">
+    <div class="lp-wrap">
+      <div class="lp-heading" data-reveal>
+        <p class="eyebrow">Kurikulum</p>
+        <h2>4 level. Urut, landai, jelas ujungnya.</h2>
+        <p>Scroll pelan-pelan, ini jalur yang bakal kamu lewatin.</p>
+      </div>
+      <ol class="roadmap" data-roadmap>
+        <span class="roadmap-line" aria-hidden="true"><span class="roadmap-fill" data-roadmap-fill></span></span>
+        {
+          curriculum.map((level) => (
+            <li class="roadmap-item" data-roadmap-item>
+              <span class="roadmap-node" aria-hidden="true">{level.number}</span>
+              <div class="roadmap-card card">
+                <p class="roadmap-level">Level {level.number}</p>
+                <h3>{level.title}</h3>
+                <p class="muted">{level.tagline}</p>
+                <ul class="chips">
+                  {level.topics.map((t) =>
+                    t.entry ? (
+                      <li>
+                        <a class="chip chip-live" href={t.url}>
+                          {t.title}
+                        </a>
+                      </li>
+                    ) : (
+                      <li>
+                        <span class="chip">{t.title}</span>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- DASHBOARD + STATS -->
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <div class="lp-heading" data-reveal>
+        <p class="eyebrow">Progress kamu</p>
+        <h2>Buka lagi kapan aja, langsung lanjut dari yang terakhir.</h2>
+      </div>
+      <div class="showcase" data-reveal>
+        <div class="tilt" data-tilt>
+          <Shot name="dashboard" alt="Dashboard belajar dengan progress per level dan tombol Lanjut belajar" />
+          <span class="tilt-glare" aria-hidden="true"></span>
+        </div>
+      </div>
+      <ul class="stats">
+        <li data-reveal><strong data-count="4">4</strong><span>level bertahap</span></li>
+        <li data-reveal style="--d: 1"><strong data-count={totalTopics}>{totalTopics}</strong><span>topik di jalur belajar</span></li>
+        <li data-reveal style="--d: 2"><strong>0</strong><span>yang perlu di-install</span></li>
+        <li data-reveal style="--d: 3"><strong data-count="100" data-suffix="%">100%</strong><span>Bahasa Indonesia</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="lp-section lp-tint" id="faq">
+    <div class="lp-wrap lp-narrow">
+      <div class="lp-heading" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2>Yang biasanya ditanyain</h2>
+      </div>
+      <div class="faq">
+        {
+          faqs.map((f, i) => (
+            <details class="faq-item" data-reveal style={`--d: ${i % 3}`}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="lp-final">
+    <div class="lp-wrap" data-reveal>
+      <h2>Satu soal hari ini lebih baik dari nol.</h2>
+      <p>Mulai dari soal pertama. Lima menit aja dulu.</p>
+      <a class="btn btn-light btn-lg btn-arrow" href="/belajar/">Mulai belajar sekarang <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 </Base>
+
+<script>
+  import '../scripts/landing';
+</script>
