@@ -260,7 +260,8 @@
   font-size: 0.82rem;
 }
 .demo-out {
-  min-height: 178px;
+  /* Cukup buat ringkasan + 4 test, biar box nggak "lompat" waktu hasil muncul */
+  min-height: 252px;
   padding: 12px 14px 14px;
   border-top: 1px solid var(--border);
   display: grid;
