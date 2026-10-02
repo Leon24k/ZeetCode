@@ -1,13 +1,13 @@
 ---
-title: Tamu Kos yang Balik Lagi
+title: Tamu Kos yang Datang Lagi
 difficulty: sedang
 patterns: ["Pernah lihat? (seen)"]
 function: tamu_pertama_balik
 starter: |
   def tamu_pertama_balik(tamu):
-      # tamu: list nama sesuai urutan datang
-      # kembalikan nama pertama yang datang untuk kedua kalinya
-      # kalau nggak ada yang balik, kembalikan None
+      # tamu: list nama, urut sesuai waktu kedatangan
+      # Kembalikan nama pertama yang tercatat untuk kedua kalinya.
+      # Jika tidak ada yang datang dua kali, kembalikan None.
       pass
 
 
@@ -21,43 +21,45 @@ tests:
     expected: "'Eko'"
   - call: "tamu_pertama_balik(['Andi', 'Budi', 'Citra'])"
     expected: "None"
-    label: nggak ada yang balik
+    label: tidak ada yang datang lagi
   - call: "tamu_pertama_balik([])"
     expected: "None"
-    label: buku tamu kosong
+    label: buku tamu masih kosong
 hints:
-  - "Bayangin kamu satpam kos yang megang buku catatan. Tiap ada tamu datang, kamu cek: *orang ini udah pernah dateng belum?* Kamu butuh tempat buat \"inget\" siapa aja yang udah lewat."
-  - "Siapin dict kosong, misalnya `sudah_datang = {}`. Loop tiap nama: kalau nama itu udah ada di `sudah_datang`, berarti dia balik lagi, langsung `return` namanya. Kalau belum, catat: `sudah_datang[nama] = True`."
-  - "Kalau loop-nya selesai tanpa ada yang balik, `return None` di paling bawah fungsi (setelah loop, bukan di dalam loop)."
+  - "Bayangkan kamu adalah satpam yang memegang buku catatan. Setiap ada tamu datang, kamu bertanya: *apakah orang ini sudah pernah datang?* Untuk menjawabnya, kamu butuh tempat untuk mengingat siapa saja yang sudah lewat."
+  - "Siapkan dict kosong, misalnya `sudah_datang = {}`. Telusuri setiap nama. Jika nama tersebut sudah ada di `sudah_datang`, berarti ia datang lagi, jadi langsung kembalikan namanya. Jika belum, catat dengan `sudah_datang[nama] = True`."
+  - "Jika perulangan selesai tanpa menemukan tamu yang datang lagi, kembalikan `None`. Letakkan `return None` setelah perulangan, bukan di dalamnya."
 solution: |
   def tamu_pertama_balik(tamu):
       sudah_datang = {}
       for nama in tamu:
-          if nama in sudah_datang:   # udah pernah lihat -> ini dia yang balik duluan
+          if nama in sudah_datang:   # sudah pernah tercatat: inilah jawabannya
               return nama
-          sudah_datang[nama] = True  # catat dulu
-      return None                    # loop habis, nggak ada yang balik
+          sudah_datang[nama] = True  # catat tamu ini
+      return None                    # tidak ada yang datang dua kali
 explanation: |
-  Ini pola **"pernah lihat?"**: jalan dari depan, simpan yang udah dilewati, dan tiap langkah cek apakah yang sekarang udah pernah muncul.
+  Soal ini menggunakan pola **"pernah lihat?"**. Kita menelusuri data dari depan, menyimpan setiap data yang sudah dilewati, lalu di setiap langkah memeriksa apakah data saat ini sudah pernah muncul sebelumnya.
 
-  Kenapa jawabannya **Budi**, bukan Andi, di contoh pertama? Karena yang kita cari adalah *yang pertama kali ketahuan balik*. Budi balik di urutan ke-4, Andi baru balik di urutan ke-5.
+  Mengapa jawaban contoh pertama adalah **Budi**, bukan Andi? Karena yang dicari adalah tamu yang *pertama kali ketahuan* datang lagi. Budi datang lagi di urutan ke-4, sedangkan Andi baru datang lagi di urutan ke-5.
 
-  Nanti di topik **Set** kamu bakal lihat versi yang lebih rapi: `sudah_datang = set()` dan `sudah_datang.add(nama)`. Idenya sama persis. Pola ini juga jadi jembatan ke soal-soal "cek ada duplikat atau nggak" di Level 4.
+  Nanti, di topik **Set**, kamu akan melihat cara yang lebih ringkas, yaitu `sudah_datang = set()` dan `sudah_datang.add(nama)`. Idenya tetap sama. Pola ini juga menjadi dasar untuk soal-soal "periksa apakah ada duplikat" di Level 4.
 ---
 
-Kamu jaga pos satpam di kos-kosan. Setiap tamu yang datang dicatat namanya di buku tamu, urut sesuai jam datang. Ibu kos penasaran: **siapa tamu pertama yang ketahuan datang lagi?**
+Kamu sedang berjaga di pos satpam sebuah rumah kos. Setiap tamu yang datang dicatat namanya di buku tamu, urut sesuai jam kedatangan. Ibu kos penasaran, **siapa tamu pertama yang ketahuan datang lagi?**
 
-Bikin fungsi `tamu_pertama_balik(tamu)`:
+### Tugas kamu
+
+Lengkapi fungsi `tamu_pertama_balik(tamu)` dengan ketentuan berikut:
 
 - `tamu` adalah list nama, urut dari yang datang paling awal.
 - Kembalikan nama orang yang **pertama kali tercatat untuk kedua kalinya**.
-- Kalau nggak ada yang datang dua kali, kembalikan `None`.
+- Jika tidak ada yang datang dua kali, kembalikan `None`.
 
 ### Contoh
 
 ```python
 tamu_pertama_balik(["Andi", "Budi", "Citra", "Budi", "Andi"])
-# 'Budi'  -> Budi balik di urutan ke-4, Andi baru di urutan ke-5
+# 'Budi' (Budi datang lagi di urutan ke-4, Andi baru di urutan ke-5)
 
 tamu_pertama_balik(["Andi", "Budi", "Citra"])
 # None

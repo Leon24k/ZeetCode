@@ -6,7 +6,7 @@ function: rekap_pesanan
 starter: |
   def rekap_pesanan(pesanan):
       # pesanan: list nama menu, contoh ["es teh", "gorengan", "es teh"]
-      # kembalikan dict: menu -> berapa kali dipesan
+      # Kembalikan dict berisi nama menu dan berapa kali menu itu dipesan.
       pass
 
 
@@ -22,29 +22,31 @@ tests:
     expected: "{}"
     label: belum ada pesanan
 hints:
-  - "Siapin dict kosong dulu, misalnya `jumlah = {}`. Terus loop tiap item di `pesanan`."
-  - "Tiap ketemu item, tambahin hitungannya 1. Masalahnya, item yang baru pertama muncul belum punya hitungan. Coba `jumlah.get(item, 0)` buat dapet hitungan sekarang (0 kalau belum ada)."
-  - "Gabungin: `jumlah[item] = jumlah.get(item, 0) + 1`. Habis loop selesai, `return jumlah`."
+  - "Siapkan dict kosong terlebih dahulu, misalnya `jumlah = {}`. Setelah itu, telusuri setiap item di dalam `pesanan`."
+  - "Setiap kali menemukan sebuah item, tambahkan hitungannya sebanyak 1. Masalahnya, item yang baru pertama kali muncul belum memiliki hitungan. Gunakan `jumlah.get(item, 0)` untuk mendapatkan hitungan saat ini (bernilai 0 jika belum ada)."
+  - "Gabungkan keduanya menjadi `jumlah[item] = jumlah.get(item, 0) + 1`. Setelah perulangan selesai, kembalikan `jumlah`."
 solution: |
   def rekap_pesanan(pesanan):
       jumlah = {}
       for item in pesanan:
-          # hitungan sekarang (0 kalau belum pernah ada) + 1
+          # hitungan saat ini (0 jika belum ada), lalu ditambah 1
           jumlah[item] = jumlah.get(item, 0) + 1
       return jumlah
 explanation: |
-  Ini pola **hitung frekuensi**, salah satu pola paling sering muncul di soal interview. Intinya: jalan sekali dari depan ke belakang, catat tiap item di dict.
+  Soal ini menggunakan pola **hitung frekuensi**, salah satu pola yang paling sering muncul di soal wawancara kerja. Idenya sederhana: telusuri data satu kali dari awal sampai akhir, lalu catat setiap item ke dalam dict.
 
-  Kenapa nggak pakai `pesanan.count(item)` buat tiap item? Bisa, tapi `count` itu ngecek seluruh list dari awal tiap kali dipanggil. Kalau pesanannya ribuan, jadi lambat banget. Pakai dict, kita cukup lewat list **sekali**.
+  Kamu mungkin bertanya, mengapa tidak menggunakan `pesanan.count(item)` untuk setiap item? Cara itu memang bisa, tetapi `count()` memeriksa seluruh list dari awal setiap kali dipanggil. Jika jumlah pesanannya ribuan, prosesnya akan menjadi sangat lambat. Dengan dict, kita cukup menelusuri list **satu kali** saja.
 ---
 
-Jam makan siang, warteg lagi rame. Mas kasir nyatet tiap pesanan yang masuk ke dalam list, satu menu per pesanan. Di akhir, dia mau tahu tiap menu dipesan berapa kali.
+Saat jam makan siang, warteg sedang ramai. Mas kasir mencatat setiap pesanan yang masuk ke dalam sebuah list, satu menu untuk setiap pesanan. Di akhir hari, ia ingin tahu berapa kali setiap menu dipesan.
 
-Bikin fungsi `rekap_pesanan(pesanan)`:
+### Tugas kamu
 
-- `pesanan` adalah list nama menu (string). Menu yang sama bisa muncul berkali-kali.
-- Kembalikan dict **nama menu → berapa kali dipesan**.
-- Kalau list-nya kosong, kembalikan dict kosong `{}`.
+Lengkapi fungsi `rekap_pesanan(pesanan)` dengan ketentuan berikut:
+
+- `pesanan` adalah list berisi nama menu. Menu yang sama bisa muncul lebih dari sekali.
+- Kembalikan dict berisi **nama menu → berapa kali dipesan**.
+- Jika list kosong, kembalikan dict kosong `{}`.
 
 ### Contoh
 

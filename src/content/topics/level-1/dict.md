@@ -1,125 +1,162 @@
 ---
 title: Dict
-summary: Nyimpen data berpasangan "nama → nilai", terus nyarinya super cepat. Fondasi buat banyak soal interview.
+summary: Menyimpan data berpasangan seperti "nama menu → harga", lalu mencarinya dengan sangat cepat.
 analogy: Daftar harga di warung
 ---
 
-## Bayangin dulu: daftar harga di warung
+Pada materi ini, kamu akan mempelajari:
 
-Di dinding warung Bu Tini ada kertas daftar harga:
+- apa itu dict dan kapan sebaiknya digunakan,
+- cara membuat, membaca, mengubah, dan menghapus isi dict,
+- cara menelusuri dict dengan perulangan,
+- pola menghitung kemunculan data, yang akan sering kamu temui di soal-soal berikutnya.
 
-| Menu      | Harga |
-| --------- | ----- |
-| Es teh    | 3000  |
-| Nasi telur| 10000 |
-| Gorengan  | 1000  |
+## Analogi: daftar harga di warung
 
-Waktu kamu nanya "Bu, es teh berapa?", Bu Tini nggak ngitung dari nol. Dia langsung lihat baris **es teh**, dapet **3000**. Selesai.
+Coba bayangkan kertas daftar harga yang ditempel di dinding warung Bu Tini.
 
-Itulah **dict** (dictionary). Isinya pasangan **key → value**:
+| Menu       | Harga  |
+| ---------- | ------ |
+| Es teh     | 3.000  |
+| Nasi telur | 10.000 |
+| Gorengan   | 1.000  |
 
-- **key** = yang kamu cari (nama menu)
-- **value** = hasilnya (harganya)
+Saat kamu bertanya, "Bu, es teh berapa?", Bu Tini tidak perlu menghitung apa pun. Ia cukup melihat baris **es teh**, lalu menyebutkan harganya: **3.000**.
 
-Contoh lain di sekitar kita: kontak HP (nama → nomor), absen kelas (NIM → nama), data ojol (plat nomor → nama driver).
+Cara kerja **dict** (kependekan dari *dictionary*) persis seperti itu. Dict menyimpan data dalam bentuk pasangan **key** dan **value**:
 
-## Bikin dict
+- **key** adalah sesuatu yang kamu cari, misalnya nama menu.
+- **value** adalah hasil yang kamu dapatkan, misalnya harga menu tersebut.
+
+Contoh lain di sekitar kita: daftar kontak di HP (nama → nomor telepon), data mahasiswa (NIM → nama), atau data driver ojek online (plat nomor → nama driver).
+
+## Membuat dict
+
+Dict ditulis menggunakan kurung kurawal `{ }`. Setiap pasangan ditulis dengan format `key: value`, lalu dipisahkan dengan koma.
 
 ```python
-# Pakai kurung kurawal { }, tiap pasangan ditulis key: value
 harga = {
     "es teh": 3000,
     "nasi telur": 10000,
     "gorengan": 1000,
 }
 
-kosong = {}  # dict kosong, nanti diisi belakangan
+kosong = {}  # dict kosong, bisa diisi nanti
 ```
 
-## Ambil nilai
+## Membaca nilai
+
+Untuk mengambil sebuah value, tuliskan key-nya di dalam kurung siku.
 
 ```python
 print(harga["es teh"])  # 3000
+```
 
-# Kalau key-nya nggak ada, Python marah (KeyError):
-# print(harga["bakso"])  -> KeyError: 'bakso'
+Namun, hati-hati. Jika key yang kamu cari tidak ada, Python akan menampilkan error `KeyError`.
 
-# Versi aman: .get(key, default)
-print(harga.get("bakso", 0))   # 0, nggak error
+```python
+print(harga["bakso"])  # KeyError: 'bakso'
+```
+
+Jika kamu belum yakin key tersebut ada, gunakan method `.get()`. Method ini menerima dua argumen: key yang dicari dan nilai cadangan (*default*) jika key tidak ditemukan.
+
+```python
+print(harga.get("bakso", 0))     # 0, tanpa error
 print(harga.get("gorengan", 0))  # 1000
 ```
 
-Pakai `[ ]` kalau kamu **yakin** key-nya ada. Pakai `.get()` kalau **belum tentu** ada.
+Sebagai patokan sederhana:
 
-## Cek ada atau nggak
+- Gunakan `harga[key]` jika kamu **yakin** key tersebut ada.
+- Gunakan `harga.get(key, default)` jika key tersebut **belum tentu** ada.
+
+## Memeriksa keberadaan key
+
+Untuk memeriksa apakah sebuah key ada di dalam dict, gunakan kata kunci `in`.
 
 ```python
 if "bakso" in harga:
-    print("Ada bakso!")
+    print("Bakso tersedia.")
 else:
-    print("Bakso habis, Kak.")  # ini yang kecetak
+    print("Maaf, bakso sedang habis.")  # baris ini yang dijalankan
 ```
 
-`in` di dict ngecek **key**, bukan value.
+Perlu diingat, `in` pada dict hanya memeriksa **key**, bukan value. Artinya, `3000 in harga` akan bernilai `False`, meskipun ada menu yang harganya 3000.
 
-## Tambah, ubah, hapus
+## Menambah, mengubah, dan menghapus
+
+Cara menambah dan mengubah isi dict ternyata sama. Jika key belum ada, pasangan baru akan ditambahkan. Jika key sudah ada, value lamanya akan diganti.
 
 ```python
-harga["bakso"] = 15000   # key baru -> ditambahkan
-harga["es teh"] = 4000   # key lama -> nilainya diganti (harga naik 😅)
-del harga["gorengan"]    # hapus pasangan
+harga["bakso"] = 15000   # key baru: ditambahkan
+harga["es teh"] = 4000   # key lama: nilainya diganti
+del harga["gorengan"]    # menghapus pasangan
 
 print(harga)
 # {'es teh': 4000, 'nasi telur': 10000, 'bakso': 15000}
 ```
 
-Penting: **key di dict nggak bisa dobel**. Kalau kamu nulis ke key yang udah ada, nilai lamanya ketimpa.
+Dari contoh di atas, kamu bisa melihat satu sifat penting: **setiap key di dalam dict selalu unik**. Satu dict tidak mungkin memiliki dua key "es teh".
 
-## Loop isi dict
+## Menelusuri isi dict
+
+Jika kamu ingin melihat semua isi dict, gunakan perulangan `for` dengan method `.items()`. Method ini memberikan key dan value sekaligus.
 
 ```python
-for menu, h in harga.items():   # .items() ngasih pasangan (key, value)
+for menu, h in harga.items():
     print(menu, "harganya", h)
+```
 
-for menu in harga:              # loop biasa = loop key-nya aja
+Jika hanya membutuhkan key-nya saja, kamu bisa menelusuri dict secara langsung.
+
+```python
+for menu in harga:
     print(menu)
 ```
 
-## Jurus andalan: ngitung
+## Pola penting: menghitung kemunculan
 
-Ini bakal sering banget kepakai. Misal kamu mau ngitung pesanan:
+Ada satu pola yang akan sangat sering kamu gunakan, yaitu menghitung berapa kali sebuah data muncul. Misalnya, kamu ingin tahu berapa kali setiap menu dipesan.
 
 ```python
 pesanan = ["es teh", "gorengan", "es teh"]
 jumlah = {}
 
 for item in pesanan:
-    # ambil hitungan sekarang (0 kalau belum ada), tambah 1
     jumlah[item] = jumlah.get(item, 0) + 1
 
 print(jumlah)  # {'es teh': 2, 'gorengan': 1}
 ```
 
-Pola "ambil pakai `.get(x, 0)` lalu `+ 1`" ini namanya **hitung frekuensi**. Simpen baik-baik, nanti muncul lagi di Level 4.
+Mari kita uraikan baris di dalam perulangan tersebut:
 
-## Kenapa dict itu cepat?
+1. `jumlah.get(item, 0)` mengambil hitungan saat ini. Jika item belum pernah dicatat, hasilnya `0`.
+2. Hasil tersebut ditambah `1`.
+3. Nilai barunya disimpan kembali ke `jumlah[item]`.
 
-Bayangin nyari "es teh" di **list** berisi 10.000 menu: kamu harus cek satu-satu dari atas. Di **dict**, Python langsung loncat ke tempatnya, mau isinya 10 atau 10 juta, kecepatannya kurang lebih sama.
+Pola ini disebut **hitung frekuensi**. Ingat baik-baik, ya. Pola yang sama akan muncul lagi di Level 4.
 
-Makanya banyak soal yang kelihatan susah tiba-tiba jadi gampang begitu kamu kepikiran: *"Gimana kalau aku simpen di dict dulu?"* Kita bahas lebih detail di topik Big-O (Level 2).
+## Mengapa dict sangat cepat?
 
-## Kesalahan yang sering kejadian
+Bayangkan kamu mencari "es teh" di dalam sebuah **list** berisi 10.000 menu. Python harus memeriksa elemen satu per satu dari awal sampai ketemu.
 
-- **KeyError**: ngambil pakai `[ ]` padahal key-nya belum ada. Solusi: cek pakai `in` atau pakai `.get()`.
-- **Kebalik key dan value**: `harga[3000]` nggak bakal ketemu, yang jadi key itu nama menunya.
-- **Lupa key itu case-sensitive**: `"Es Teh"` dan `"es teh"` itu dua key yang beda.
+Dict bekerja dengan cara yang berbeda. Python bisa langsung menuju lokasi key yang kamu cari. Jadi, baik dict tersebut berisi 10 data maupun 10 juta data, waktu pencariannya kurang lebih sama.
 
-## Ringkasan
+Karena itulah, banyak soal yang terlihat sulit menjadi jauh lebih mudah setelah kamu bertanya pada diri sendiri: *"Bagaimana jika datanya aku simpan di dict terlebih dahulu?"* Topik kecepatan ini akan dibahas lebih dalam pada materi Big-O di Level 2.
 
-- Dict = pasangan `key: value`, kayak daftar harga warung.
-- Ambil: `d[key]` (yakin ada) atau `d.get(key, default)` (belum tentu ada).
-- Cek: `key in d`. Ubah/tambah: `d[key] = nilai`. Hapus: `del d[key]`.
-- Loop: `for k, v in d.items()`.
-- Pola hitung: `d[x] = d.get(x, 0) + 1`.
+## Kesalahan yang sering terjadi
 
-Udah? Gas ke soal latihan di bawah. Mulai dari yang gampang dulu ya 👇
+- **KeyError.** Mengambil value dengan `[ ]` padahal key-nya belum ada. Solusinya, periksa dulu dengan `in` atau gunakan `.get()`.
+- **Key dan value tertukar.** `harga[3000]` tidak akan menemukan apa pun karena key-nya adalah nama menu, bukan harga.
+- **Lupa bahwa key peka huruf besar-kecil.** `"Es Teh"` dan `"es teh"` dianggap sebagai dua key yang berbeda.
+
+## Rangkuman
+
+- Dict menyimpan data dalam pasangan `key: value`, seperti daftar harga di warung.
+- Gunakan `d[key]` jika key pasti ada, dan `d.get(key, default)` jika belum tentu ada.
+- Periksa keberadaan key dengan `key in d`.
+- Tambah atau ubah value dengan `d[key] = nilai`, dan hapus dengan `del d[key]`.
+- Telusuri isi dict dengan `for k, v in d.items()`.
+- Pola hitung frekuensi: `d[x] = d.get(x, 0) + 1`.
+
+Sekarang, saatnya mencoba. Kerjakan latihan di bawah ini secara berurutan, mulai dari yang paling mudah.

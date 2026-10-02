@@ -5,13 +5,13 @@ patterns: [Lookup dict]
 function: harga_menu
 starter: |
   def harga_menu(menu, nama):
-      # menu: dict, contoh {"es teh": 3000}
-      # nama: nama menu yang ditanya pembeli
-      # tulis kode kamu di sini
+      # menu: dict berisi nama menu dan harganya, contoh {"es teh": 3000}
+      # nama: nama menu yang ditanyakan pembeli
+      # Tulis kode kamu di sini.
       pass
 
 
-  # Boleh coba-coba pakai print, hasilnya muncul di bagian Output
+  # Kamu boleh mencoba fungsi dengan print. Hasilnya muncul di bagian Output.
   print(harga_menu({"es teh": 3000}, "es teh"))
 tests:
   - call: "harga_menu({'es teh': 3000, 'gorengan': 1000}, 'es teh')"
@@ -20,24 +20,24 @@ tests:
     expected: 1000
   - call: "harga_menu({'es teh': 3000, 'gorengan': 1000}, 'bakso')"
     expected: -1
-    label: menu nggak ada
+    label: menu tidak tersedia
   - call: "harga_menu({}, 'es teh')"
     expected: -1
     label: daftar menu masih kosong
   - call: "harga_menu({'Es Teh': 3000}, 'es teh')"
     expected: -1
-    label: huruf besar-kecil beda dianggap menu lain
+    label: huruf besar-kecil berbeda dianggap menu lain
 hints:
-  - "Dict itu kayak daftar harga. Cara ngambil harganya: `menu[nama]`. Tapi hati-hati kalau `nama` nggak ada di dict, ini bakal error."
-  - "Cek dulu pakai `if nama in menu:`. Kalau ada, kembalikan harganya. Kalau nggak, kembalikan `-1`. Atau lebih singkat: `menu.get(nama, -1)`."
+  - "Harga bisa diambil dengan `menu[nama]`. Namun, cara ini akan menghasilkan error jika `nama` tidak ada di dalam dict."
+  - "Periksa dulu dengan `if nama in menu:`. Jika ada, kembalikan harganya. Jika tidak, kembalikan `-1`. Cara yang lebih singkat adalah `menu.get(nama, -1)`."
 solution: |
   def harga_menu(menu, nama):
-      # .get(key, default) -> kalau key nggak ada, yang dikembalikan default-nya
+      # .get() mengembalikan nilai default jika key tidak ditemukan
       return menu.get(nama, -1)
 explanation: |
-  `.get(nama, -1)` nyari `nama` di dict. Kalau ketemu, kasih harganya. Kalau nggak, kasih `-1`, tanpa error.
+  `menu.get(nama, -1)` mencari `nama` di dalam dict. Jika ditemukan, harganya dikembalikan. Jika tidak, fungsi mengembalikan `-1` tanpa menimbulkan error.
 
-  Versi panjangnya sama aja:
+  Kode di atas setara dengan versi yang lebih panjang berikut:
 
   ```python
   if nama in menu:
@@ -45,17 +45,19 @@ explanation: |
   return -1
   ```
 
-  Seberapa cepat? Nyari di dict itu langsung loncat ke tempatnya, jadi tetap cepat walaupun menunya ada ribuan.
+  Kedua versi sama-sama cepat karena pencarian di dict langsung menuju key yang dicari, berapa pun banyaknya menu.
 ---
 
-Kamu lagi bantu Bu Tini jaga kasir warung. Pembeli nanya harga satu menu, dan kamu harus jawab dari daftar harga.
+Kamu sedang membantu Bu Tini menjaga kasir warung. Seorang pembeli menanyakan harga sebuah menu, dan kamu perlu menjawabnya berdasarkan daftar harga.
 
-Bikin fungsi `harga_menu(menu, nama)`:
+### Tugas kamu
 
-- `menu` adalah dict berisi **nama menu → harga** (angka).
-- `nama` adalah nama menu yang ditanya.
-- Kembalikan harganya kalau menunya ada.
-- Kalau menunya **nggak ada**, kembalikan `-1`, biar kasir tahu menunya nggak dijual.
+Lengkapi fungsi `harga_menu(menu, nama)` dengan ketentuan berikut:
+
+- `menu` adalah dict berisi **nama menu → harga**.
+- `nama` adalah nama menu yang ditanyakan pembeli.
+- Jika menu tersebut ada, kembalikan harganya.
+- Jika menu tersebut **tidak ada**, kembalikan `-1`.
 
 ### Contoh
 
@@ -66,4 +68,4 @@ harga_menu(menu, "es teh")  # 3000
 harga_menu(menu, "bakso")   # -1
 ```
 
-Catatan: nama menu itu case-sensitive, jadi `"Es Teh"` dan `"es teh"` dianggap beda.
+**Catatan:** nama menu peka terhadap huruf besar-kecil. Artinya, `"Es Teh"` dan `"es teh"` dianggap sebagai dua menu yang berbeda.

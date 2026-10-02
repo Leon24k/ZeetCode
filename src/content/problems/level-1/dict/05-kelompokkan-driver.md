@@ -5,8 +5,8 @@ patterns: [Grouping]
 function: kelompokkan_driver
 starter: |
   def kelompokkan_driver(data):
-      # data: list of tuple (nama, kota)
-      # kembalikan dict: kota -> list nama driver (urut sesuai data)
+      # data: list berisi tuple (nama, kota)
+      # Kembalikan dict berisi kota dan list nama driver di kota tersebut.
       pass
 
 
@@ -18,38 +18,40 @@ tests:
     expected: "{'Denpasar': ['Made']}"
   - call: "kelompokkan_driver([('Rina', 'Medan'), ('Tono', 'Medan'), ('Ana', 'Medan')])"
     expected: "{'Medan': ['Rina', 'Tono', 'Ana']}"
-    label: semua dari kota yang sama, urutan nama harus dijaga
+    label: semua dari kota yang sama, urutan nama harus tetap
   - call: "kelompokkan_driver([])"
     expected: "{}"
     label: belum ada driver
 hints:
-  - "Hasilnya dict yang **value-nya list**. Siapin `hasil = {}`, lalu loop pakai `for nama, kota in data:` (tuple bisa langsung dibongkar jadi dua variabel)."
-  - "Tiap ketemu kota yang **belum ada** di `hasil`, bikinin list kosong dulu: `hasil[kota] = []`. Setelah itu baru `hasil[kota].append(nama)`."
-  - "Urutannya: cek kota belum ada → bikin list kosong → append nama. Append-nya dilakukan untuk **semua** driver, bukan cuma yang kotanya baru."
+  - "Hasil yang diminta adalah dict yang **value-nya berupa list**. Siapkan `hasil = {}`, lalu telusuri data dengan `for nama, kota in data:`. Tuple bisa langsung dipecah menjadi dua variabel seperti ini."
+  - "Setiap kali menemukan kota yang **belum ada** di `hasil`, buatkan list kosong terlebih dahulu dengan `hasil[kota] = []`. Setelah itu, tambahkan namanya dengan `hasil[kota].append(nama)`."
+  - "Perhatikan urutannya: periksa apakah kota belum ada, buat list kosong jika perlu, lalu tambahkan nama. Langkah `append` dilakukan untuk **semua** driver, bukan hanya untuk driver dari kota baru."
 solution: |
   def kelompokkan_driver(data):
       hasil = {}
       for nama, kota in data:
           if kota not in hasil:
-              hasil[kota] = []       # kota baru: siapin "rombongan" kosong
-          hasil[kota].append(nama)   # masukin driver ke rombongan kotanya
+              hasil[kota] = []       # kota baru: siapkan list kosong
+          hasil[kota].append(nama)   # masukkan driver ke kelompok kotanya
       return hasil
 explanation: |
-  Ini pola **grouping**: value di dict bukan angka, tapi **list** yang terus diisi.
+  Soal ini menggunakan pola **grouping** (pengelompokan). Bedanya dengan soal sebelumnya, value di dalam dict bukan lagi angka, melainkan **list** yang terus diisi.
 
-  Kesalahan paling umum: langsung `hasil[kota].append(nama)` tanpa nyiapin list-nya dulu, hasilnya `KeyError` karena kotanya belum ada. Makanya ada cek `if kota not in hasil`.
+  Kesalahan yang paling sering terjadi adalah langsung menulis `hasil[kota].append(nama)` tanpa menyiapkan list-nya terlebih dahulu. Akibatnya, muncul `KeyError` karena kota tersebut belum ada di dict. Itulah fungsi pemeriksaan `if kota not in hasil`.
 
-  Versi singkat (buat yang penasaran): `hasil.setdefault(kota, []).append(nama)`. Hasilnya sama, tapi versi panjang di atas lebih gampang dibaca waktu baru belajar.
+  Sebagai tambahan, ada cara yang lebih singkat: `hasil.setdefault(kota, []).append(nama)`. Hasilnya sama persis, tetapi versi yang lebih panjang di atas lebih mudah dipahami saat kamu baru belajar.
 ---
 
-Kamu magang di kantor aplikasi ojol. Tim operasional punya daftar driver baru, tiap driver dicatat sebagai pasangan `(nama, kota)`. Mereka minta datanya dikelompokkan per kota supaya gampang dibagi ke tiap kantor cabang.
+Kamu sedang magang di kantor sebuah aplikasi ojek online. Tim operasional memiliki daftar driver baru. Setiap driver dicatat sebagai pasangan `(nama, kota)`. Mereka meminta bantuanmu untuk mengelompokkan data tersebut per kota agar mudah dibagikan ke setiap kantor cabang.
 
-Bikin fungsi `kelompokkan_driver(data)`:
+### Tugas kamu
 
-- `data` adalah list of tuple `(nama, kota)`.
-- Kembalikan dict **kota → list nama driver** di kota itu.
-- Urutan nama di dalam list harus **sesuai urutan di data**.
-- Kalau `data` kosong, kembalikan `{}`.
+Lengkapi fungsi `kelompokkan_driver(data)` dengan ketentuan berikut:
+
+- `data` adalah list berisi tuple `(nama, kota)`.
+- Kembalikan dict berisi **kota → list nama driver** di kota tersebut.
+- Urutan nama di dalam list harus **sesuai dengan urutan di data**.
+- Jika `data` kosong, kembalikan `{}`.
 
 ### Contoh
 

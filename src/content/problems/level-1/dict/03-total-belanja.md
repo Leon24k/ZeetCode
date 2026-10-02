@@ -5,9 +5,9 @@ patterns: [Lookup dict, Akumulasi]
 function: total_belanja
 starter: |
   def total_belanja(keranjang, harga):
-      # keranjang: dict menu -> jumlah yang dibeli
-      # harga: dict menu -> harga satuan
-      # kembalikan total yang harus dibayar (angka)
+      # keranjang: dict berisi nama barang dan jumlah yang dibeli
+      # harga: dict berisi nama barang dan harga satuannya
+      # Kembalikan total yang harus dibayar.
       pass
 
 
@@ -22,34 +22,36 @@ tests:
     label: keranjang kosong
   - call: "total_belanja({'bakso': 1, 'es teh': 1}, {'es teh': 3000})"
     expected: 3000
-    label: ada barang yang nggak dijual, dilewati
+    label: barang yang tidak dijual dilewati
   - call: "total_belanja({'nasi telur': 0}, {'nasi telur': 10000})"
     expected: 0
-    label: jumlahnya nol
+    label: jumlah barang nol
 hints:
-  - "Siapin `total = 0`, terus loop isi keranjang. Biar dapet nama menu sekaligus jumlahnya, pakai `for menu, jumlah in keranjang.items():`."
-  - "Di dalam loop: kalau `menu` ada di dict `harga`, tambahin `harga[menu] * jumlah` ke `total`. Kalau nggak ada, lewati aja."
+  - "Siapkan variabel `total = 0`, lalu telusuri isi keranjang. Agar mendapatkan nama barang dan jumlahnya sekaligus, gunakan `for barang, jumlah in keranjang.items():`."
+  - "Di dalam perulangan, periksa apakah `barang` ada di dict `harga`. Jika ada, tambahkan `harga[barang] * jumlah` ke `total`. Jika tidak ada, lewati saja."
 solution: |
   def total_belanja(keranjang, harga):
       total = 0
-      for menu, jumlah in keranjang.items():
-          if menu in harga:              # barang yang nggak dijual dilewati
-              total += harga[menu] * jumlah
+      for barang, jumlah in keranjang.items():
+          if barang in harga:  # barang yang tidak dijual dilewati
+              total += harga[barang] * jumlah
       return total
 explanation: |
-  Ada dua dict yang kerja bareng: `keranjang` buat tahu **beli apa dan berapa**, `harga` buat **nyari harga** tiap barang.
+  Pada soal ini, ada dua dict yang bekerja bersama. Dict `keranjang` memberi tahu **barang apa yang dibeli dan berapa banyak**, sedangkan dict `harga` digunakan untuk **mencari harga** setiap barang.
 
-  Pola **akumulasi** (`total = 0` lalu `total += ...` di dalam loop) bakal sering kamu pakai. Cek `if menu in harga` itu penting, tanpa itu `harga['bakso']` bakal bikin `KeyError`.
+  Pola **akumulasi** (membuat `total = 0`, lalu menambahkannya dengan `total += ...` di dalam perulangan) akan sering kamu gunakan. Pemeriksaan `if barang in harga` juga penting. Tanpa pemeriksaan itu, `harga['bakso']` akan menghasilkan `KeyError`.
 ---
 
-Sekarang kamu jadi kasir minimarket. Pembeli naruh belanjaannya, dan kamu harus ngitung total yang harus dibayar.
+Kali ini, kamu bertugas sebagai kasir di sebuah minimarket. Pembeli meletakkan barang belanjaannya di meja kasir, dan kamu perlu menghitung total yang harus dibayar.
 
-Bikin fungsi `total_belanja(keranjang, harga)`:
+### Tugas kamu
 
-- `keranjang` adalah dict **nama barang → jumlah yang dibeli**.
-- `harga` adalah dict **nama barang → harga satuan**.
-- Kembalikan **total harga** (angka).
-- Kalau ada barang di keranjang yang **nggak ada** di daftar harga, anggap barang itu nggak dijual dan **lewati** aja.
+Lengkapi fungsi `total_belanja(keranjang, harga)` dengan ketentuan berikut:
+
+- `keranjang` adalah dict berisi **nama barang → jumlah yang dibeli**.
+- `harga` adalah dict berisi **nama barang → harga satuan**.
+- Kembalikan **total harga** dalam bentuk angka.
+- Jika ada barang di keranjang yang **tidak tercantum** di daftar harga, anggap barang itu tidak dijual dan **lewati** saja.
 
 ### Contoh
 
