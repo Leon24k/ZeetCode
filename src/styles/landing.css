@@ -117,17 +117,18 @@
 }
 .lp-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   gap: 48px;
   align-items: center;
 }
 .lp-hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(2.3rem, 5.4vw, 3.9rem);
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
   line-height: 1.06;
   letter-spacing: -0.035em;
 }
 .hl {
+  white-space: nowrap;
   background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 35%, transparent) 62%);
   padding-inline: 2px;
 }
@@ -168,7 +169,7 @@
     0 30px 60px -30px rgb(0 0 0 / 0.35),
     0 0 0 1px rgb(255 255 255 / 0.02) inset;
   overflow: hidden;
-  font-size: 14px;
+  font-size: 15px;
 }
 .demo-chrome {
   display: flex;
@@ -335,6 +336,9 @@
   list-style: none;
   white-space: nowrap;
   color: var(--muted);
+}
+.marquee-list span {
+  margin-right: 6px;
 }
 .marquee-list strong {
   color: var(--accent);

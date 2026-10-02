@@ -123,7 +123,7 @@ $$('[data-compare]').forEach((box) => {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        const frames = [50, 30, 72, 50];
+        const frames = [8, 30, 62, 45, 8];
         frames.forEach((v, i) =>
           setTimeout(() => {
             if (document.activeElement === range) return;
