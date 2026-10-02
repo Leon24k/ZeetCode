@@ -6,8 +6,16 @@
     "tagline": "Mengenal alat-alat dasar Python, satu per satu.",
     "topics": [
       {
+        "slug": "kenalan-python",
+        "title": "Kenalan dengan Python"
+      },
+      {
         "slug": "variabel-tipe-data",
         "title": "Variabel & Tipe Data"
+      },
+      {
+        "slug": "operator",
+        "title": "Operator & Ekspresi"
       },
       {
         "slug": "kondisi",

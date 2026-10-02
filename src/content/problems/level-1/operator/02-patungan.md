@@ -1,6 +1,6 @@
 ---
 title: Patungan Makan Bareng
-difficulty: sedang
+difficulty: gampang
 patterns: [Pembagian bulat]
 function: bayar_per_orang
 starter: |

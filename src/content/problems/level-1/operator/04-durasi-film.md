@@ -1,6 +1,6 @@
 ---
 title: Durasi Film
-difficulty: menantang
+difficulty: sedang
 patterns: [Pembagian bulat, Sisa bagi, f-string]
 function: durasi_film
 starter: |
