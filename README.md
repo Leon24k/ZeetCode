@@ -100,12 +100,12 @@ ZeetCode makes the staircase gentle:
 
 | Level | Theme | Topics |
 | --- | --- | --- |
-| **1** | Python basics | Variables & types · Conditions · Loops · Functions · Lists · **Dict** ✅ · Sets · Strings |
+| **1** | Python basics | Variables & types · Conditions · Loops · Functions · Lists · Dict · Sets · Strings ✅ |
 | **2** | Core concepts | Breaking down problems · Big-O basics · Reading errors · Debugging |
 | **3** | Basic data structures | Arrays/lists in depth · Hash maps · Stacks · Queues |
 | **4** | Interview patterns | Hashing · Two pointers · Sliding window · Binary search |
 
-✅ = available now. The **Dict** topic is complete (lesson + 5 problems) and serves as the style template for all future content. Other topics show up as *"Segera hadir"* (coming soon) until their lesson file exists.
+✅ = available now. **Level 1 is complete: 8 lessons and 40 problems**, each with progressive hints, a full solution, and an explanation. Lessons follow a consistent structure (learning goals → everyday analogy → concepts with code → common mistakes → summary) and serve as the style template for future levels. Topics without a lesson file yet show up as *"Segera hadir"* (coming soon).
 
 > All problems, explanations, and analogies are original, written from scratch with local context. They're inspired by common patterns, never copied from other platforms.
 
@@ -215,7 +215,7 @@ Then run `npm run validate`. If the official solution doesn't pass its own tests
 
 - [x] MVP: curriculum, lessons, in-browser editor and tests, hints, local progress
 - [x] Landing page and learning dashboard
-- [ ] Complete Level 1 (variables → strings)
+- [x] Complete Level 1 (variables → strings): 8 lessons, 40 problems
 - [ ] Level 2: reading errors, debugging, Big-O basics
 - [ ] "Try it" runnable code blocks inside lessons
 - [ ] Levels 3 & 4
@@ -226,7 +226,7 @@ Then run `npm run validate`. If the official solution doesn't pass its own tests
 
 Contributions are welcome, especially **new lessons and problems**. Please:
 
-1. Write everything in casual, clear Bahasa Indonesia with local, everyday context.
+1. Write in clear, friendly, standard Bahasa Indonesia (address the reader as *kamu*, avoid heavy slang) with local, everyday examples. Use the Level 1 lessons as a style reference.
 2. Keep problems original: inspired by general patterns, never copied from other platforms.
 3. Run `npm run build` before opening a PR. It validates every solution.
 
