@@ -14,8 +14,8 @@ const queueJson = JSON.stringify(queue).replace(/</g, '\\u003c');
   <section class="dash-head">
     <div>
       <p class="hero-kicker">Dashboard belajar</p>
-      <h1>Halo! Mau belajar apa hari ini?</h1>
-      <p class="muted">Urut dari atas. Kalau udah lancar dasar Python, boleh loncat ke level berikutnya.</p>
+      <h1>Selamat datang kembali!</h1>
+      <p class="muted">Ikuti materi secara berurutan dari atas. Jika sudah menguasai dasar Python, kamu boleh langsung melompat ke level berikutnya.</p>
     </div>
     <div class="card dash-continue">
       <div class="progress" data-progress-keys={allKeys.join(',')}>
@@ -89,7 +89,7 @@ const queueJson = JSON.stringify(queue).replace(/</g, '\\u003c');
   </section>
 
   <p class="small muted" style="margin-top: 32px">
-    Mau mulai dari awal lagi?
+    Ingin mengulang dari awal?
     <button class="btn btn-ghost btn-sm" type="button" data-reset-progress>Reset progress</button>
   </p>
 
@@ -110,7 +110,7 @@ const queueJson = JSON.stringify(queue).replace(/</g, '\\u003c');
     const next = queue.find((q) => !isSolved(q.key));
     const startedAny = queue.some((q) => isSolved(q.key));
     if (!next) {
-      label.textContent = 'Semua soal yang ada udah beres. Keren! Materi baru segera nyusul.';
+      label.textContent = 'Kamu sudah menyelesaikan semua soal yang tersedia. Hebat! Materi baru akan segera hadir.';
       link.textContent = 'Ulangi soal pertama';
       link.href = queue[0].url;
     } else {

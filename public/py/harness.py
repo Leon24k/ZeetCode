@@ -72,28 +72,28 @@ USER_FILE = "<kode-kamu>"
 MAX_REPR = 400
 MAX_STDOUT = 10_000
 
-# Penjelasan error versi santai. Kunci = nama exception.
+# Penjelasan error dalam bahasa yang mudah dipahami. Kunci = nama exception.
 FRIENDLY = {
-    "SyntaxError": "Ada penulisan yang Python nggak ngerti. Cek titik dua (:) setelah if/for/def, kurung atau tanda kutip yang belum ditutup.",
-    "IndentationError": "Indentasi (spasi di awal baris) nggak pas. Isi blok if/for/def harus menjorok ke dalam dengan jumlah spasi yang sama, biasanya 4 spasi.",
-    "TabError": "Indentasinya campur Tab dan spasi. Pakai salah satu aja, disarankan 4 spasi.",
-    "NameError": "Ada nama variabel/fungsi yang dipakai sebelum dibuat, atau salah ketik. Cek ejaan dan huruf besar-kecilnya.",
-    "UnboundLocalError": "Variabel dipakai di dalam fungsi sebelum dikasih nilai.",
-    "TypeError": "Tipe datanya nggak cocok sama operasinya. Misalnya nambahin angka ke teks, atau manggil fungsi dengan jumlah argumen yang salah.",
-    "KeyError": "Key yang kamu cari nggak ada di dict. Cek dulu pakai 'in', atau pakai .get(key, default).",
-    "IndexError": "Index-nya kelewatan. List berisi n elemen cuma punya index 0 sampai n-1.",
-    "ZeroDivisionError": "Ada pembagian dengan nol. Cek dulu pembaginya sebelum membagi.",
-    "AttributeError": "Method/atribut itu nggak ada di tipe data ini. Cek ejaannya, atau mungkin variabelnya bukan tipe yang kamu kira (misalnya None).",
-    "ValueError": "Tipenya bener, tapi nilainya nggak valid. Contoh: int('abc').",
-    "RecursionError": "Fungsi manggil dirinya sendiri terus tanpa berhenti. Cek base case-nya.",
-    "MemoryError": "Memorinya habis. Kemungkinan ada list/teks yang terus dibesarin tanpa berhenti.",
-    "OverflowError": "Angkanya kegedean buat operasi ini.",
-    "SystemExit": "exit() / sys.exit() bikin program langsung berhenti. Di sini nggak perlu, cukup pakai return di dalam fungsi.",
-    "KeyboardInterrupt": "Program dihentikan paksa (KeyboardInterrupt). Hapus bagian yang nge-raise ini.",
-    "InputError": None,  # pesannya udah jelas
+    "SyntaxError": "Ada penulisan yang tidak dikenali Python. Periksa titik dua (:) setelah if, for, atau def, serta kurung dan tanda kutip yang belum ditutup.",
+    "IndentationError": "Indentasi (spasi di awal baris) tidak sesuai. Isi blok if, for, atau def harus menjorok ke dalam dengan jumlah spasi yang sama, biasanya 4 spasi.",
+    "TabError": "Indentasi menggunakan campuran Tab dan spasi. Gunakan salah satunya saja, disarankan 4 spasi.",
+    "NameError": "Ada nama variabel atau fungsi yang dipakai sebelum dibuat, atau ada salah ketik. Periksa ejaan serta huruf besar-kecilnya.",
+    "UnboundLocalError": "Ada variabel yang dipakai di dalam fungsi sebelum diberi nilai.",
+    "TypeError": "Tipe data tidak sesuai dengan operasinya. Contohnya, menjumlahkan angka dengan teks, atau memanggil fungsi dengan jumlah argumen yang salah.",
+    "KeyError": "Key yang kamu cari tidak ada di dalam dict. Periksa dulu dengan 'in', atau gunakan .get(key, default).",
+    "IndexError": "Index melebihi isi data. List berisi n elemen hanya memiliki index 0 sampai n-1.",
+    "ZeroDivisionError": "Ada pembagian dengan nol. Periksa nilai pembaginya sebelum melakukan pembagian.",
+    "AttributeError": "Method atau atribut tersebut tidak dimiliki oleh tipe data ini. Periksa ejaannya, atau pastikan variabelnya bertipe sesuai dugaanmu (bukan None, misalnya).",
+    "ValueError": "Tipe datanya sudah benar, tetapi nilainya tidak valid. Contohnya, int('abc').",
+    "RecursionError": "Fungsi terus memanggil dirinya sendiri tanpa berhenti. Periksa kondisi berhentinya (base case).",
+    "MemoryError": "Memori habis. Kemungkinan ada list atau teks yang terus diperbesar tanpa batas.",
+    "OverflowError": "Angkanya terlalu besar untuk operasi ini.",
+    "SystemExit": "exit() atau sys.exit() membuat program langsung berhenti. Di sini, cukup gunakan return di dalam fungsi.",
+    "KeyboardInterrupt": "Program dihentikan secara paksa (KeyboardInterrupt). Hapus bagian kode yang memicunya.",
+    "InputError": None,  # pesannya sudah cukup jelas
 }
-GENERIC_FRIENDLY = "Baca pesan error-nya pelan-pelan, terus cek baris yang ditunjuk di bawah."
-CUSTOM_FRIENDLY = "Ini error yang di-raise sendiri oleh kode kamu. Kalau memang disengaja, cek kenapa kondisinya kepicu."
+GENERIC_FRIENDLY = "Baca pesan error-nya dengan teliti, lalu periksa baris yang ditunjukkan di bawah."
+CUSTOM_FRIENDLY = "Error ini dimunculkan sendiri oleh kodemu (raise). Jika memang disengaja, periksa mengapa kondisinya terpenuhi."
 
 TYPE_NAMES = {
     "int": "angka bulat (int)",
@@ -114,7 +114,7 @@ class _InputDisabled(_Exception):
 
 def _no_input(*_args, **_kwargs):
     raise _InputDisabled(
-        "input() nggak dipakai di sini. Datanya udah dikirim lewat parameter fungsi, jadi langsung pakai parameternya aja."
+        "input() tidak digunakan di sini. Data sudah dikirim melalui parameter fungsi, jadi gunakan parameter tersebut secara langsung."
     )
 
 
@@ -142,7 +142,7 @@ def _short_repr(value):
 
 def _clip(text):
     if _len(text) > MAX_STDOUT:
-        return text[:MAX_STDOUT] + "\n… (output kepotong, kebanyakan print)"
+        return text[:MAX_STDOUT] + "\n… (output dipotong karena terlalu panjang)"
     return text
 
 
@@ -184,7 +184,7 @@ def _describe_error(exc, source_lines):
             trace.append(f"Baris {frame.lineno}{where}: {code_line}")
         # RecursionError bisa ngasih ratusan frame yang sama; cukup tampilkan beberapa.
         if _len(trace) > 8:
-            trace = trace[:3] + [f"… ({_len(trace) - 6} baris lagi, polanya sama)"] + trace[-3:]
+            trace = trace[:3] + [f"… ({_len(trace) - 6} baris lagi dengan pola yang sama)"] + trace[-3:]
 
     if name in FRIENDLY:
         friendly = FRIENDLY[name]
@@ -242,11 +242,11 @@ def _equal(got, expected, mode):
 def _mismatch_note(got, expected):
     """Penjelasan tambahan buat test yang gagal tanpa error."""
     if got is None and expected is not None:
-        return "Fungsi kamu ngembaliin None (nggak ada return). Ingat: print() cuma nampilin, yang dicek itu nilai dari return."
+        return "Fungsi kamu mengembalikan None, artinya belum ada return. Ingat, print() hanya menampilkan teks, sedangkan yang diperiksa adalah nilai dari return."
     if _type(got) is not _type(expected) and not (
         _type(got) in (int, float) and _type(expected) in (int, float)
     ):
-        return f"Tipenya beda: harusnya {_type_label(expected)}, punya kamu {_type_label(got)}."
+        return f"Tipe datanya berbeda. Seharusnya {_type_label(expected)}, tetapi hasilmu {_type_label(got)}."
     return None
 
 
@@ -255,19 +255,19 @@ def _missing_function(namespace, fn_name):
     if value is not None and not _callable(value):
         return {
             "type": "BukanFungsi",
-            "message": f"{fn_name} ada, tapi isinya {_type_label(value)}, bukan fungsi.",
+            "message": f"{fn_name} ada, tetapi isinya {_type_label(value)}, bukan fungsi.",
             "line": None,
-            "friendly": f"Bikin pakai 'def {fn_name}(...):' dan jangan ditimpa variabel lain dengan nama yang sama.",
+            "friendly": f"Buat dengan 'def {fn_name}(...):' dan jangan timpa dengan variabel lain yang bernama sama.",
             "trace": [],
         }
     candidates = [k for k, v in namespace.items() if _callable(v) and not k.startswith("__")]
     close = _close_matches(fn_name, candidates, n=1, cutoff=0.6)
-    hint = f" Ada fungsi '{close[0]}', maksudnya '{fn_name}'?" if close else ""
+    hint = f" Ada fungsi bernama '{close[0]}'. Apakah maksudmu '{fn_name}'?" if close else ""
     return {
         "type": "FungsiHilang",
-        "message": f"Fungsi {fn_name} nggak ketemu.",
+        "message": f"Fungsi {fn_name} tidak ditemukan.",
         "line": None,
-        "friendly": f"Pastikan ada 'def {fn_name}(...)' dan namanya jangan diganti ya.{hint}",
+        "friendly": f"Pastikan ada 'def {fn_name}(...)' dan namanya tidak diubah.{hint}",
         "trace": [],
     }
 
@@ -285,7 +285,7 @@ def run_tests(code, spec, _fp=_fingerprint):
         try:
             parsed.append((True, _literal_eval(raw) if _isinstance(raw, _str) else raw))
         except _BaseException as exc:
-            parsed.append((False, f"expected nggak valid: {exc}"))
+            parsed.append((False, f"expected tidak valid: {exc}"))
 
     # 1. Compile
     try:
@@ -353,7 +353,7 @@ def run_tests(code, spec, _fp=_fingerprint):
                     "type": "TestRusak",
                     "message": expected,
                     "line": None,
-                    "friendly": "Ini salah di soalnya, bukan di kode kamu.",
+                    "friendly": "Kesalahan ini ada di soal, bukan di kodemu.",
                     "trace": [],
                 }
                 all_passed = False

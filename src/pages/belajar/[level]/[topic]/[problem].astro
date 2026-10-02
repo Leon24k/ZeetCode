@@ -55,7 +55,7 @@ const clientData = JSON.stringify({
       <div class="problem-meta">
         <span class={`badge badge-${d.difficulty}`}>{difficultyLabel[d.difficulty]}</span>
         <span class="badge">{d.tests.length} test</span>
-        <span class="badge badge-solved" data-solved-badge hidden>✓ Udah lulus</span>
+        <span class="badge badge-solved" data-solved-badge hidden>✓ Sudah lulus</span>
       </div>
 
       <div class="prose">
@@ -64,13 +64,14 @@ const clientData = JSON.stringify({
 
       <div class="helpers">
         <details class="pattern-reveal">
-          <summary>🤔 Pola apa ini? (tebak dulu, baru klik)</summary>
+          <summary>🤔 Pola apa yang dipakai? Coba tebak dulu sebelum membuka</summary>
           <div class="problem-tags">
             {d.patterns.map((p) => <span class="badge badge-solved">{p}</span>)}
           </div>
         </details>
 
-        <h2>Mentok? Buka pelan-pelan</h2>
+        <h2>Butuh bantuan?</h2>
+        <p class="small muted" style="margin:0">Buka petunjuk satu per satu. Solusi lengkap sebaiknya dibuka paling akhir.</p>
         {
           hints.map((html, i) => (
             <>
@@ -83,10 +84,10 @@ const clientData = JSON.stringify({
                 hidden={i > 0}
                 style="justify-self: start"
               >
-                💡 Buka hint {i + 1}
+                💡 Buka petunjuk {i + 1}
               </button>
               <div class="reveal-box" id={`hint-${i}`} tabindex="-1" hidden>
-                <h3>Hint {i + 1}</h3>
+                <h3>Petunjuk {i + 1}</h3>
                 <div class="prose" set:html={html} />
               </div>
             </>
@@ -111,7 +112,7 @@ const clientData = JSON.stringify({
 
       <nav class="problem-nav" aria-label="Navigasi soal">
         {prev ? <a class="btn btn-ghost btn-sm" href={prev.url}>← {prev.entry.data.title}</a> : <a class="btn btn-ghost btn-sm" href={topic.url}>← Materi {topic.title}</a>}
-        {next ? <a class="btn btn-ghost btn-sm" href={next.url} data-next-link>{next.entry.data.title} →</a> : <a class="btn btn-ghost btn-sm" href={topic.url} data-next-link>Balik ke topik →</a>}
+        {next ? <a class="btn btn-ghost btn-sm" href={next.url} data-next-link>{next.entry.data.title} →</a> : <a class="btn btn-ghost btn-sm" href={topic.url} data-next-link>Kembali ke materi →</a>}
       </nav>
     </section>
 
@@ -124,14 +125,14 @@ const clientData = JSON.stringify({
         <div id="editor"></div>
         <div class="run-bar">
           <button class="btn btn-primary" type="button" data-run>▶ Jalankan</button>
-          <span class="run-hint">Ctrl/⌘ + Enter · Esc lalu Tab buat keluar editor</span>
+          <span class="run-hint">Ctrl/⌘ + Enter · Esc lalu Tab untuk keluar dari editor</span>
           <span class="runner-status" data-runner-status data-status="idle" role="status">Python belum dimuat</span>
         </div>
       </div>
       <div class="card results" data-results tabindex="-1" aria-live="polite">
         <p class="results-empty">
-          Tulis kodemu, lalu klik <strong>Jalankan</strong>. Hasil tiap test bakal muncul di sini. Kode kamu otomatis
-          tersimpan di browser.
+          Tulis kodemu, lalu klik <strong>Jalankan</strong>. Hasil setiap test akan muncul di sini. Kodemu tersimpan
+          otomatis di browser.
         </p>
       </div>
     </section>

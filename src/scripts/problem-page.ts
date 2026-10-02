@@ -44,9 +44,9 @@ let running = false;
 
 const STATUS_TEXT: Record<RunnerStatus, string> = {
   idle: 'Python belum dimuat',
-  loading: 'Nyiapin Python… (pertama kali agak lama)',
+  loading: 'Menyiapkan Python…',
   ready: 'Python siap',
-  running: 'Lagi jalan…',
+  running: 'Sedang berjalan…',
   failed: 'Python gagal dimuat',
 };
 
@@ -54,8 +54,8 @@ const runner = new PythonRunner((status) => {
   statusEl.textContent = STATUS_TEXT[status];
   statusEl.dataset.status = status;
   // Kalau user klik Jalankan sebelum Python siap, kasih tahu lagi nunggu apa.
-  if (running && status === 'loading') setPending('Nyiapin Python dulu… (pertama kali bisa beberapa detik)');
-  if (running && status === 'running') setPending('Lagi ngejalanin kode kamu…');
+  if (running && status === 'loading') setPending('Menyiapkan Python… Proses pertama kali bisa memakan waktu beberapa detik.');
+  if (running && status === 'running') setPending('Menjalankan kodemu…');
 });
 
 function setPending(text: string) {
@@ -89,7 +89,7 @@ function renderError(error: PyError, title: string) {
   return box;
 }
 
-function renderOutput(stdout: string, title = 'Output print') {
+function renderOutput(stdout: string, title = 'Output') {
   if (!stdout) return null;
   return el('div', { class: 'output' }, [el('p', { class: 'output-title', text: title }), el('pre', { text: stdout })]);
 }
@@ -104,8 +104,8 @@ function renderTest(test: TestResult, index: number) {
   ]);
   const rows: [string, string | null][] = [
     ['Dipanggil', test.call],
-    ['Harusnya', test.expected],
-    ['Hasil kamu', test.error ? null : test.got],
+    ['Seharusnya', test.expected],
+    ['Hasilmu', test.error ? null : test.got],
   ];
   const dl = el('dl');
   for (const [term, value] of rows) {
@@ -114,8 +114,8 @@ function renderTest(test: TestResult, index: number) {
   }
   details.append(summary, dl);
   if (test.note) details.append(el('p', { class: 'test-note', text: `💡 ${test.note}` }));
-  if (test.error) details.append(renderError(test.error, 'Error waktu test ini jalan'));
-  const out = renderOutput(test.stdout, 'Print selama test ini');
+  if (test.error) details.append(renderError(test.error, 'Terjadi error saat test ini dijalankan'));
+  const out = renderOutput(test.stdout, 'Output selama test ini');
   if (out) details.append(out);
   return details;
 }
@@ -125,12 +125,12 @@ function renderResult(result: RunResult) {
 
   if (result.phase !== 'tests' && result.error) {
     const titles = {
-      syntax: 'Kodenya belum bisa dibaca Python',
-      runtime: 'Kodenya error waktu dijalankan',
-      missing: 'Fungsinya nggak ketemu',
+      syntax: 'Kodemu belum bisa dibaca oleh Python',
+      runtime: 'Terjadi error saat kodemu dijalankan',
+      missing: 'Fungsi tidak ditemukan',
     } as const;
     resultsEl.append(
-      el('p', { class: 'summary fail', text: '✗ Belum bisa ngetes, benerin error di bawah dulu ya.' }),
+      el('p', { class: 'summary fail', text: '✗ Test belum bisa dijalankan. Perbaiki error di bawah ini terlebih dahulu.' }),
       renderError(result.error, titles[result.phase]),
     );
     const out = renderOutput(result.stdout);
@@ -142,19 +142,19 @@ function renderResult(result: RunResult) {
   const total = result.tests.length;
   if (result.tampered) {
     resultsEl.append(
-      el('p', { class: 'summary fail', text: '⚠ Kode kamu ngubah bagian dalam Python (builtins / sistem test).' }),
+      el('p', { class: 'summary fail', text: '⚠ Kodemu mengubah bagian internal Python (builtins atau sistem test).' }),
       el('p', {
         class: 'error-friendly',
-        text: '💡 Hasilnya nggak bisa dihitung. Python udah di-reset otomatis, coba jalanin lagi tanpa ngubah builtins, json, atau modul sistem ya.',
+        text: '💡 Hasil test tidak bisa dihitung. Python sudah dimuat ulang secara otomatis. Jalankan lagi tanpa mengubah builtins, json, atau modul sistem.',
       }),
     );
     return;
   }
   const summary = result.ok
-    ? el('p', { class: 'summary ok', text: `🎉 ${passed}/${total} test lulus. Mantap, soal ini beres!` })
+    ? el('p', { class: 'summary ok', text: `🎉 ${passed}/${total} test lulus. Selamat, soal ini selesai!` })
     : el('p', {
         class: 'summary fail',
-        text: `✗ ${passed}/${total} test lulus. ${passed > 0 ? 'Dikit lagi!' : 'Gapapa, coba cek test yang gagal.'}`,
+        text: `✗ ${passed}/${total} test lulus. ${passed > 0 ? 'Sedikit lagi!' : 'Tidak apa-apa, periksa test yang gagal di bawah.'}`,
       });
   resultsEl.append(summary);
   if (result.ok) {
@@ -179,7 +179,7 @@ async function run() {
   running = true;
   runButton.disabled = true;
   runButton.setAttribute('aria-busy', 'true');
-  setPending(runner.status === 'ready' ? 'Lagi ngejalanin kode kamu…' : 'Nyiapin Python dulu… (pertama kali bisa beberapa detik)');
+  setPending(runner.status === 'ready' ? 'Menjalankan kodemu…' : 'Menyiapkan Python… Proses pertama kali bisa memakan waktu beberapa detik.');
 
   const outcome = await runner.run(editor.getCode(), data.spec);
   if (outcome.kind === 'result') {
@@ -190,21 +190,21 @@ async function run() {
     }
   } else if (outcome.kind === 'timeout') {
     resultsEl.replaceChildren(
-      el('p', { class: 'summary fail', text: '⏱ Kode kamu kelamaan jalan (lebih dari 5 detik).' }),
+      el('p', { class: 'summary fail', text: '⏱ Kodemu berjalan terlalu lama (lebih dari 5 detik).' }),
       el('p', {
         class: 'error-friendly',
-        text: '💡 Kemungkinan ada loop yang nggak pernah berhenti. Cek kondisi while kamu: apakah variabelnya berubah tiap putaran?',
+        text: '💡 Kemungkinan ada perulangan yang tidak pernah berhenti. Periksa kondisi while kamu: apakah variabelnya berubah di setiap putaran?',
       }),
     );
   } else if (outcome.kind === 'load-failed') {
     resultsEl.replaceChildren(
       el('p', { class: 'summary fail', text: 'Python gagal dimuat.' }),
-      el('p', { class: 'error-friendly', text: '💡 Cek koneksi internet kamu, lalu klik Jalankan lagi. Kode kamu aman, udah tersimpan.' }),
+      el('p', { class: 'error-friendly', text: '💡 Periksa koneksi internetmu, lalu klik Jalankan lagi. Kodemu aman dan sudah tersimpan.' }),
     );
   } else {
     resultsEl.replaceChildren(
-      el('p', { class: 'summary fail', text: 'Python-nya error di luar kode kamu, jadi udah di-reset otomatis.' }),
-      el('p', { class: 'error-friendly', text: '💡 Coba klik Jalankan sekali lagi.' }),
+      el('p', { class: 'summary fail', text: 'Terjadi error pada Python di luar kodemu, sehingga Python dimuat ulang secara otomatis.' }),
+      el('p', { class: 'error-friendly', text: '💡 Silakan klik Jalankan sekali lagi.' }),
     );
     console.warn('[zeetcode] worker fatal:', outcome.message);
   }
@@ -219,7 +219,7 @@ async function run() {
 runButton.addEventListener('click', () => void run());
 
 $('[data-reset-code]')?.addEventListener('click', () => {
-  if (!confirm('Balikin kode ke awal? Kode kamu yang sekarang bakal hilang.')) return;
+  if (!confirm('Kembalikan kode ke kondisi awal? Kode yang kamu tulis saat ini akan hilang.')) return;
   editor.setCode(data.starter);
   clearDraft(data.key);
 });

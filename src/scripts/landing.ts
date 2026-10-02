@@ -250,7 +250,7 @@ function runDemo(root: HTMLElement) {
       'div',
       'error-box',
       `<p class="error-message"><strong>KeyError</strong>: 'es teh'</p>` +
-        `<p class="error-friendly">💡 Key-nya belum ada di dict. Coba <code>.get(item, 0)</code> dulu.</p>` +
+        `<p class="error-friendly">💡 Key tersebut belum ada di dict. Gunakan <code>.get(item, 0)</code> terlebih dahulu.</p>` +
         `<p class="small muted" style="margin:0">Baris 4, di fungsi rekap_pesanan</p>`,
     );
   const testRow = ([name, label]: string[]) =>
@@ -261,7 +261,7 @@ function runDemo(root: HTMLElement) {
     text = HEAD + FIX + TAIL;
     tail = '';
     render(false);
-    out.replaceChildren(el('p', 'summary ok', '🎉 4/4 test lulus. Mantap!'), ...TESTS.map(testRow));
+    out.replaceChildren(el('p', 'summary ok', '🎉 4/4 test lulus. Selamat!'), ...TESTS.map(testRow));
   }
   if (reduced) {
     showFinal();
@@ -310,7 +310,7 @@ function runDemo(root: HTMLElement) {
     for (;;) {
       text = '';
       tail = '';
-      out.replaceChildren(el('p', 'small muted', 'Klik Jalankan, hasil tiap test muncul di sini.'));
+      out.replaceChildren(el('p', 'small muted', 'Klik Jalankan. Hasil setiap test akan muncul di sini.'));
       status.textContent = 'Python siap';
       render();
       await sleep(600);
@@ -326,9 +326,9 @@ function runDemo(root: HTMLElement) {
       render();
       await sleep(500);
 
-      await press('Lagi jalan…');
+      await press('Sedang berjalan…');
       await sleep(350);
-      out.replaceChildren(el('p', 'summary fail', '✗ 1/4 test lulus. Dikit lagi!'));
+      out.replaceChildren(el('p', 'summary fail', '✗ 1/4 test lulus. Sedikit lagi!'));
       await sleep(250);
       out.append(failBox());
       status.textContent = 'Python siap';
@@ -339,14 +339,14 @@ function runDemo(root: HTMLElement) {
       await type(FIX, 45);
       await sleep(500);
 
-      await press('Lagi jalan…');
+      await press('Sedang berjalan…');
       await sleep(350);
       out.replaceChildren();
       for (const t of TESTS) {
         out.append(testRow(t));
         await sleep(230);
       }
-      out.prepend(el('p', 'summary ok', '🎉 4/4 test lulus. Mantap!'));
+      out.prepend(el('p', 'summary ok', '🎉 4/4 test lulus. Selamat!'));
       status.textContent = 'Python siap';
       render(false);
       await sleep(3800);
