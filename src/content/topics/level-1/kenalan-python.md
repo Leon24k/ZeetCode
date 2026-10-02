@@ -1,6 +1,6 @@
 ---
 title: Kenalan dengan Python
-summary: Langkah pertama: memahami apa itu program, menulis kode pertamamu, dan mengenal cara kerja soal latihan.
+summary: "Langkah pertama: memahami apa itu program, menulis kode pertamamu, dan mengenal cara kerja soal latihan."
 analogy: Memberi instruksi kepada asisten yang sangat patuh
 ---
 

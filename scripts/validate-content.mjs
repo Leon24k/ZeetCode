@@ -42,8 +42,17 @@ const rel = (file) => path.relative(root, file);
 const levels = JSON.parse(await readFile(path.join(root, 'src/content/levels.json'), 'utf8'));
 const topicFiles = new Set((await walk(topicsDir)).map((f) => path.relative(topicsDir, f).replace(/\.md$/, '')));
 
-// Semua file materi harus terdaftar di levels.json
+// Semua file materi harus terdaftar di levels.json dan frontmatter-nya valid
 for (const topicId of topicFiles) {
+  const file = path.join(topicsDir, `${topicId}.md`);
+  try {
+    const data = frontmatter(await readFile(file, 'utf8'), rel(file));
+    for (const key of ['title', 'summary', 'analogy']) {
+      if (!data?.[key]) errors.push(`${rel(file)}: field "${key}" wajib diisi`);
+    }
+  } catch (err) {
+    errors.push(`${rel(file)}: YAML error: ${err.message.split('\n')[0]}`);
+  }
   const [levelId, slug] = topicId.split('/');
   const level = levels.find((l) => l.id === levelId);
   if (!level || !level.topics.some((t) => t.slug === slug)) {

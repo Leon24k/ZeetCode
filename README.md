@@ -38,7 +38,7 @@ ZeetCode makes the staircase gentle:
 | The usual experience | ZeetCode |
 | --- | --- |
 | 😵 "What even is a hash map?" | A hash map is the **price list at a warung**. Concept first, code second. |
-| 😩 Thrown straight into interview problems | **4 levels**, from `print()` to two pointers, with no sudden jumps. |
+| 😩 Thrown straight into interview problems | **4 levels**, from your very first `print()` to two pointers, with no sudden jumps. |
 | 🫠 Read the solution, forget it tomorrow | **Progressive hints**, with the full solution last. Every problem is tagged with its pattern. |
 | 🤯 Cryptic tracebacks | **Friendly error messages** in plain Indonesian, pointing to the exact line. |
 | ⚙️ Install Python, set up an IDE… | Open the page and start coding. **Python runs in your browser.** |
@@ -100,12 +100,12 @@ ZeetCode makes the staircase gentle:
 
 | Level | Theme | Topics |
 | --- | --- | --- |
-| **1** | Python basics | Variables & types · Conditions · Loops · Functions · Lists · Dict · Sets · Strings ✅ |
+| **1** | Python basics | Getting started · Variables & types · Operators · Conditions · Loops · Functions · Lists · Dict · Sets · Strings ✅ |
 | **2** | Core concepts | Breaking down problems · Big-O basics · Reading errors · Debugging |
 | **3** | Basic data structures | Arrays/lists in depth · Hash maps · Stacks · Queues |
 | **4** | Interview patterns | Hashing · Two pointers · Sliding window · Binary search |
 
-✅ = available now. **Level 1 is complete: 8 lessons and 40 problems**, each with progressive hints, a full solution, and an explanation. Lessons follow a consistent structure (learning goals → everyday analogy → concepts with code → common mistakes → summary) and serve as the style template for future levels. Topics without a lesson file yet show up as *"Segera hadir"* (coming soon).
+✅ = available now. **Level 1 is complete: 10 lessons and 50 problems**, each with progressive hints, a full solution, and an explanation. Lessons follow a consistent structure (learning goals → everyday analogy → concepts with code → common mistakes → summary) and serve as the style template for future levels. Topics without a lesson file yet show up as *"Segera hadir"* (coming soon).
 
 > All problems, explanations, and analogies are original, written from scratch with local context. They're inspired by common patterns, never copied from other platforms.
 
@@ -215,7 +215,7 @@ Then run `npm run validate`. If the official solution doesn't pass its own tests
 
 - [x] MVP: curriculum, lessons, in-browser editor and tests, hints, local progress
 - [x] Landing page and learning dashboard
-- [x] Complete Level 1 (variables → strings): 8 lessons, 40 problems
+- [x] Complete Level 1 (first program → strings): 10 lessons, 50 problems
 - [ ] Level 2: reading errors, debugging, Big-O basics
 - [ ] "Try it" runnable code blocks inside lessons
 - [ ] Levels 3 & 4
